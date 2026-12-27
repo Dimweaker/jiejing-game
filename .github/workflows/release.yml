@@ -1,0 +1,46 @@
+name: Publish game release
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify release notes, bundle and puzzles
+        run: |
+          test -s "releases/$GITHUB_REF_NAME.md"
+          node scripts/build.cjs --check
+          node scripts/test.cjs
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Package offline game
+        run: |
+          cp index.html jiejing.html
+          zip -X "jiejing-$GITHUB_REF_NAME.zip" jiejing.html
+          unzip -p "jiejing-$GITHUB_REF_NAME.zip" jiejing.html | cmp - index.html
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "借景 · 山水廿四景 $GITHUB_REF_NAME" \
+            --notes-file "releases/$GITHUB_REF_NAME.md" \
+            jiejing.html "jiejing-$GITHUB_REF_NAME.zip"

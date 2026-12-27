@@ -1,0 +1,3461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>借景 · 山水廿四景</title>
+<meta name="theme-color" content="#f6f3e9">
+<meta name="description" content="移一叶轻舟，借一抹山色。四卷二十四景，藏在像素山水画里的解谜游戏。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' fill='%23b74d35'/%3E%3Cpath d='M7 12V24H25V12M16 6V24' fill='none' stroke='%23fff6da' stroke-width='3'/%3E%3C/svg%3E">
+<style>:root{
+  --ink:#213e3a;--soft:#52615b;--faint:#9b9e8a;--red:#b7472f;--paper:#f7f4eb;--fine:#c8c6b3;
+  --type:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun","PMingLiU","Times New Roman",serif;
+  font-family:var(--type);color:var(--ink);background:var(--paper);
+  font-synthesis:weight; -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+html,body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;min-height:100svh;display:grid;align-items:center;justify-items:center;background:radial-gradient(ellipse at 50% 37%,#fffdf3a8 15%,transparent 76%),#f6f3e9}
+.paper{position:fixed;pointer-events:none;inset:0;opacity:.16;z-index:5}
+main{width:min(89vw,1540px,calc(150svh - 36px));min-width:min(89vw,880px);margin:clamp(16px,2.5vh,35px) 0;position:relative;container-type:inline-size}
+body.full main{width:min(95vw,calc(153svh - 36px));margin:8px 0}
+button{color:inherit;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.58em;cursor:pointer;letter-spacing:.09em;line-height:1.4;border:0;background:none;padding:0;min-height:40px;white-space:nowrap;transition:background-color .18s,color .18s,opacity .18s,border-color .18s;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+button:hover:enabled{color:var(--red)}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{opacity:.36;cursor:default}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.icon{width:1.32em;height:1.32em;overflow:visible;flex:none}
+.solo{min-width:35px;gap:0}
+header,.brand,nav,.clue,.tools,.toolbar,.rack,.victory,.foot,#progress{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 clamp(18px,2.05cqw,33px);height:clamp(43px,4.14cqw,66px)}
+h1{width:clamp(91px,8.8cqw,138px);margin-left:-.2cqw;color:#183531}
+h1 svg{width:100%}
+.seal{color:var(--red);width:clamp(18px,1.7cqw,28px);margin:3px 0 0 .12cqw;transform:rotate(3deg)}
+.chapter{font-size:clamp(15px,1.27cqw,20px);margin-left:2cqw;color:var(--soft);border-left:1px solid var(--fine);padding:.12em 0 .12em 2cqw;letter-spacing:.19em;display:flex;align-items:center;gap:.92em;white-space:nowrap;line-height:1.25}
+.chapter b{font-weight:400;color:var(--red)}
+.chapter em{height:3px;width:3px;transform:rotate(45deg);background:var(--red)}
+nav,.tools,.victory{font-size:clamp(16px,1.34cqw,21px);font-weight:600}
+nav{gap:2.3cqw}
+nav .solo{margin:0 -.49cqw}
+nav .solo:last-child{margin-right:-.22cqw}
+nav button{gap:.49em}
+.divider{width:1px;height:1.1em;background:var(--fine);margin:0 -.15cqw}
+#painting{position:relative}
+#picture{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;background:#eeebd8}
+#scene{width:100%;height:auto;aspect-ratio:640/268;display:block;image-rendering:pixelated;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#scene.grab{cursor:grab}
+#scene.drag{cursor:grabbing;touch-action:none}
+#scene.nudge{cursor:pointer}
+.script{position:absolute;display:flex;align-items:flex-start;left:3.9%;top:8%;gap:.82cqw;pointer-events:none;user-select:none}
+.script h2,#number,.pageNo{writing-mode:vertical-rl;text-orientation:upright;line-height:1}
+.script h2{font-size:2.56cqw;font-weight:700;letter-spacing:.21em;color:#213c37}
+#number,.pageNo{font-size:1.15cqw;font-weight:600;line-height:1;letter-spacing:.12em;padding:.38em .19em .26em;background:#b54a34;color:#fff7e4;margin-top:.25em;border-radius:.12em}
+#picture.dark h2,.art-page.dark h2{color:#f9edd4}
+.dark #number,.dark .pageNo{background:#be4f36}
+#imprint{position:absolute;top:11%;right:4.5%;border:3px double currentColor;font-weight:bold;border-radius:4%;background:#f1e2cbe6;box-shadow:0 0 0 3px #f4ebd4e6;transform:rotate(8deg) scale(1.7);writing-mode:vertical-rl;color:var(--red);padding:.23em .15em .12em;font-size:1.98cqw;letter-spacing:.1em;opacity:0;pointer-events:none}
+#picture.solved #imprint{transition:transform .33s cubic-bezier(.2,.8,.4,1.45),opacity .22s;opacity:1;transform:rotate(6deg) scale(1)}
+#picture.enter{animation:develop .45s ease}
+@keyframes develop{from{filter:sepia(.35) brightness(1.15);opacity:.2}}
+.clue{justify-content:center;gap:1.32em;text-align:center;font-size:clamp(19px,1.66cqw,26px);letter-spacing:.123em;line-height:1.65;font-weight:600;margin:clamp(18px,2.13cqw,34px) 0 clamp(14px,1.62cqw,25px);min-height:1.7em}
+.clue i{position:relative;width:clamp(40px,7.5cqw,112px);height:1px;flex:none;background:linear-gradient(to right,#9d815a00,#ac9570)}
+.clue i:last-child{transform:scale(-1)}
+.clue i:after{position:absolute;content:"";width:.32em;height:.32em;right:-.4em;top:0;background:var(--red);transform:translateY(-50%) rotate(45deg)}
+.clue i:before{position:absolute;content:"";width:3px;height:3px;right:.14em;top:-1px;background:var(--paper)}
+#line{padding-left:.6em}
+.toolbar{display:grid;grid-template-columns:1fr auto 1fr;min-height:clamp(54px,4.9cqw,78px);gap:1.2cqw}
+.tools{gap:2.3cqw;font-weight:500;color:#40564e}
+.right{justify-self:end}
+.right button{gap:.5em}
+.right svg{color:var(--red);width:1.55em;height:1.55em}
+.rack{justify-content:center;gap:1.35cqw;align-items:flex-start}
+.unit{position:relative}
+.control{display:flex;align-items:stretch;justify-content:space-between;border:1px solid #a8ad98;height:clamp(56px,4.9cqw,78px);background:#f9f7ec;position:relative;transition:border-color .2s,background-color .2s}
+.unit.on .control{border-color:#60776a;background:#f3f4e8}
+.control:before,.control:after{content:"";position:absolute;width:6px;height:6px;border:1px solid #667d6e;pointer-events:none}
+.control:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.control:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.control button{width:clamp(43px,4.38cqw,66px);font-size:clamp(16px,1.3cqw,23px)}
+.control button:hover:enabled{background:#60796513}
+.control button:active:enabled{background:#4d685b26;transform:none}
+.control button svg{width:1.06em;height:1.06em}
+.label{display:flex;gap:.65em;align-items:center;justify-content:center;font-size:clamp(18px,1.49cqw,24px);letter-spacing:.13em;padding:0 1.22em 0 1.1em;position:relative;font-weight:600;pointer-events:none;user-select:none;white-space:nowrap}
+.label:before,.label:after{position:absolute;content:"";background:var(--fine);height:43%;width:1px;top:29%;left:0}
+.label:after{left:auto;right:0}
+.label canvas{width:2em;image-rendering:pixelated}
+.rack[data-count="3"] .label{padding:0 .84em 0 .75em}
+.rack[data-count="4"] .label{padding:0 .46em 0 .35em;gap:.34em;font-size:1.4cqw}
+.rack[data-count="4"] .control button{width:3.24cqw}
+.rack[data-count="4"]{gap:.88cqw}
+.rack[data-count="4"] .label canvas{width:1.8em}
+.link{position:absolute;top:calc(100% + .5em);line-height:1.4;font-size:clamp(12px,1.08cqw,17px);color:#5a7065;white-space:nowrap;width:100%;text-align:center;letter-spacing:.1em;user-select:none}
+.link b{color:var(--red);letter-spacing:0;margin-right:.36em;font-weight:500}
+.foot{justify-content:center;margin-top:clamp(18px,2.08cqw,36px)}
+:has(.link)>.foot{margin-top:clamp(31px,3.1cqw,50px)}
+#progress{min-height:24px;gap:clamp(4px,.52cqw,8px);color:#70796b;font-family:Georgia,serif;font-size:clamp(12px,1.06cqw,16px);font-variant-numeric:tabular-nums}
+#progress i{width:clamp(5px,.6cqw,10px);height:clamp(5px,.6cqw,10px);position:relative;display:flex;align-items:center;justify-content:center}
+#progress i:before{content:"";width:4px;height:4px;background:#c4c5b4;transform:rotate(45deg)}
+#progress i.done:before{background:#547b6b;width:6px;height:6px}
+#progress i.now:before{background:#b74b32;width:78%;height:78%}
+#progress i.now:after{content:"";position:absolute;border:1px solid #c4654d;width:105%;height:105%;transform:rotate(45deg)}
+#progress i:nth-child(6n + 1):not(:first-child){margin-left:.68em}
+#progress span{letter-spacing:.1em;margin-left:1.2em}
+#progress strong{color:var(--ink);font-weight:normal}
+#progress s{text-decoration:none;color:#aeac97}
+.victory{justify-content:center;gap:4.3cqw;min-height:clamp(54px,4.9cqw,78px)}
+.strong{background:var(--ink);color:var(--paper);padding:.9em 2.2em;gap:1em;border:1px solid var(--ink)}
+.strong:hover:enabled{background:#32574f;color:#fff9e3}
+dialog{padding:6px;background:#f7f4e8;color:var(--ink);border:1px solid #a8a98f;box-shadow:0 18px 100px #192a2544;max-width:92vw;max-height:90svh;overscroll-behavior:contain}
+dialog[open]{animation:develop .2s ease}
+dialog::backdrop{background:#132e2c66;backdrop-filter:blur(3px)}
+.inner{border:1px solid #c7c3a9;padding:32px clamp(20px,4vw,54px) 36px;position:relative}
+#close{position:absolute;right:14px;top:10px}
+#panelTitle{text-align:center;font-size:27px;letter-spacing:.22em;margin:0 auto 25px;padding-left:.22em}
+#content{font-size:17px;line-height:1.9}
+.desc{width:min(64vw,425px)}
+.desc h3{font-size:18px;letter-spacing:.1em;margin-bottom:4px}
+.desc p{margin:0 0 1em;color:#485951}
+.desc .strong{margin:10px auto 0;display:flex}
+li{margin:.25em 0}
+ul{list-style-type:none;padding:0}
+.how{font-size:16px}
+.how div{display:flex;align-items:flex-start;gap:17px}
+.how b{font-weight:600;letter-spacing:.1em;white-space:nowrap;color:var(--red)}
+#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.9vw,54px);width:min(75vw,780px)}
+.vol h3{font-size:18px;letter-spacing:.18em;font-weight:600;padding:.2em 0 .62em;border-bottom:1px solid var(--fine);text-align:center}
+.vol h3 span{color:var(--red);margin-right:.67em;font-size:14px}
+.vol button{display:flex;width:100%;justify-content:flex-start;font-size:16px;min-height:46px;gap:.62em;line-height:1.45;letter-spacing:.06em;padding:0 .3em;border-bottom:1px solid #dddac9}
+.vol button small{font:14px Georgia,serif;letter-spacing:.04em;color:#858878}
+.vol button:hover,.vol button.current{background:#e6e8d9;color:var(--ink)}
+.vol button.current small{color:var(--red)}
+.vol button em{margin-left:auto;color:var(--red);font-style:normal;font-size:.84em}
+#summary{text-align:center;color:#5c6f63;font-size:15px;margin-top:20px;letter-spacing:.15em}
+.desc .idea{border-top:1px solid var(--fine);padding:1em 0 0;font-size:16px;margin:0}
+.check{display:flex;align-items:baseline;gap:.7em}
+.check i{width:.55em;height:.55em;display:block;transform:rotate(45deg);border:1px solid #9f9f84;flex:none}
+.check.yes{color:#557869}
+.yes i{background:#557869;border-color:#557869}
+#walk{font-size:16px;margin-top:1em;color:var(--red)}
+#toast{position:fixed;bottom:8%;color:var(--paper);background:var(--ink);font-size:16px;padding:.8em 1.5em;letter-spacing:.06em;box-shadow:0 6px 20px #132e2c20;z-index:6;max-width:90%;left:50%;transform:translateX(-50%);text-align:center}
+@media(max-height:830px) and (min-width:901px){
+  main{margin:11px 0;width:min(89vw,calc(181svh - 202px))}
+  header{margin-bottom:18px}
+  .clue{margin:17px 0 12px}
+  .foot{margin-top:14px}
+  :has(.link)>.foot{margin-top:28px}
+}
+@media(max-width:1080px){
+  main{width:92vw}
+  .rack[data-count="4"] .label{font-size:16px}
+  .rack[data-count="4"] .label canvas{display:none}
+  .rack[data-count="4"] .control button{width:34px}
+  .tools{gap:1.5cqw}
+  .toolbar:has(.rack[data-count="4"]) .left span{display:none}
+  .toolbar:has(.rack[data-count="4"]) .left button{min-width:35px}
+}
+@media(max-width:820px){
+  main,body.full main{width:94vw;min-width:auto}
+  .toolbar{grid-template-columns:1fr 1fr;row-gap:21px}
+  .rack{grid-row:1;grid-column:1/-1;gap:2.5vw}
+  .left,.right{grid-row:2}
+  .left{gap:4vw}
+  .toolbar:has(.link){row-gap:37px}
+  .toolbar:has(.rack[data-count="4"]) .left span{display:inline}
+  .rack[data-count="4"] .label canvas{display:block}
+  .rack[data-count="4"] .control button{width:4.8vw}
+  .rack[data-count="4"] .label{font-size:2vw}
+  .control{height:53px}
+  .play>.foot{margin-top:10px}
+  .clue{letter-spacing:.08em;font-size:18px;margin:24px 0 20px}
+  .clue i{width:5vw}
+  .script h2{font-size:2.86cqw}
+  #number{font-size:1.6cqw}
+  #levels{grid-template-columns:repeat(2,1fr);width:min(67vw,440px)}
+  .vol button{min-height:39px}
+  .chapter{gap:.48em;letter-spacing:.1em}
+  nav{gap:3vw}
+}
+@media(max-width:600px){
+  main,body.full main{width:100%;margin:23px 0}
+  header,.toolbar{margin-inline:5vw}
+  header{height:41px;margin-bottom:22px}
+  h1{width:76px}
+  .seal{width:14px}
+  .chapter{font-size:13px;letter-spacing:.02em;gap:.41em}
+  nav{gap:2vw}
+  nav button{min-width:30px}
+  nav button span,nav .divider{display:none}
+  nav .solo{min-width:30px}
+  #scene{width:125%;margin-left:-12.5%;touch-action:pan-y}
+  .script{left:3.5%;top:5%;gap:1.1cqw}
+  .script h2{font-size:3.45cqw;text-shadow:0 0 5px #f3ebd0}
+  #number{font-size:2cqw}
+  #imprint{font-size:3.6cqw;right:4%}
+  .clue{font-size:17px;margin:28px 5vw 24px;gap:.68em}
+  .clue i{width:3.5vw}
+  #line{padding-left:.5em}
+  .rack{flex-wrap:wrap;row-gap:14px}
+  .rack:has(.link){row-gap:35px}
+  .rack[data-count="4"]{column-gap:3vw}
+  .rack:not([data-count="1"]) .label{font-size:16px;gap:.31em;padding:0 .4em}
+  .rack:not([data-count="1"]) .label canvas{width:1.62em}
+  .rack:not([data-count="1"]) .control button{width:9.2vw}
+  .rack:not([data-count="1"]) .control{width:42.8vw}
+  .tools,.victory{font-size:15px}
+  .victory{gap:4vw}
+  .strong{padding:.88em 1.35em}
+  .foot{margin-top:19px}
+  #progress span{margin-left:.5em}
+  #progress i:nth-child(6n + 1):not(:first-child){margin-left:.26em}
+  #levels{width:76vw;gap:13px}
+  .vol button{font-size:14px;gap:.4em}
+  .vol h3{font-size:16px}
+  .inner{padding:26px 13px}
+  .desc{width:76vw;font-size:16px}
+  .how div{gap:10px}
+  #panelTitle{font-size:23px;margin-bottom:15px}
+}
+@media(max-width:370px){.chapter{display:none}.rack:not([data-count="1"]) .label canvas{display:none}#progress{gap:3px}.victory .icon{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(min-width:821px) and (max-height:720px){
+  header{margin-bottom:13px}
+  .clue{margin:14px 0 11px}
+  .foot{margin-top:11px}
+  .play:has(.link)>.foot{margin-top:26px}
+}
+@media(min-width:821px) and (max-height:650px){
+  .foot{display:none}
+  .play:has(.link){padding-bottom:23px}
+}
+@media(min-width:821px) and (max-width:925px){.rack[data-count="3"] .label{padding:0 .48em;gap:.34em;font-size:16px}.control button{width:35px}}
+@media(min-width:821px) and (max-height:830px){body.full main{width:min(95vw,calc(181svh - 196px))}}
+
+
+
+#openAlbum{color:var(--red);margin-left:1.35em;padding-left:1.32em;position:relative}
+#openAlbum:before{position:absolute;content:"";left:0;top:25%;height:50%;width:1px;background:var(--fine)}
+#openAlbum .icon{width:1.08em}
+#openAlbum:hover{text-decoration:underline;text-underline-offset:.25em}
+#album{width:min(77vw,1100px,calc((86svh - 240px)*2.38));min-width:min(68vw,520px)}
+.art-page{container-type:inline-size;position:relative}
+.art-page canvas{display:block;width:100%;image-rendering:pixelated}
+.browse,.albbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.browse{padding:18px 0 15px}
+.browse button:first-child,.albbar button:first-child{justify-self:start}
+.browse button:last-child,.albbar button:last-child{justify-self:end}
+.browse button{width:44px}
+.browse p{font-weight:600;letter-spacing:.12em;font-size:clamp(16px,1.5vw,22px);text-align:center}
+.albbar{border-top:1px solid var(--fine);padding-top:16px;font-size:16px}
+.albbar small{font:15px Georgia,serif;color:#70796b}
+@media(max-width:700px){
+  .browse,.albbar{gap:0}
+  .browse button{width:26px}
+  .albbar button{font-size:14px}
+  .browse p{font-size:15px;letter-spacing:.04em}
+  #album{width:77vw}
+  .art-page .script h2{font-size:2.9cqw}
+  .art-page .pageNo{font-size:2cqw}
+}
+
+@media(min-width:601px) and (max-width:740px){
+  .rack[data-count="3"] .label{font-size:16px;gap:.35em;padding:0 .4em}
+  .rack[data-count="3"] .label canvas{width:1.6em}
+  .rack[data-count="3"] .control button{width:6.2vw}
+  .rack[data-count="4"] .label{font-size:14px}
+  .rack[data-count="4"] .label canvas{width:1.46em}
+}
+@media(min-width:821px) and (max-height:720px){
+  main,body.full main{width:min(89vw,calc(181svh - 196px))}
+}
+/* A classical colophon reads from right to left. */
+.inscription{position:absolute;top:5.8%;left:3.5%;color:#193935;display:flex;align-items:flex-start;flex-direction:row-reverse;gap:.72cqw;padding:0;font-family:'Kaiti SC',STKaiti,KaiTi,var(--type);line-height:1;font-weight:600;min-height:0}
+.inscription:hover:enabled{color:#193935}
+.inscription:active:enabled{transform:none}
+.dark .inscription,.dark .inscription:hover:enabled{color:#fff2d6}
+.inkcol,.author{writing-mode:vertical-rl;text-orientation:upright}
+.inkcol{font-size:1.86cqw;letter-spacing:.13em;line-height:1.05;text-shadow:0 1px 2px #f7ebd564}
+.dark .inkcol{text-shadow:0 1px 4px #29394066}
+.inkcol:nth-child(2){margin-top:.85cqw}
+.author{color:#fff2d6;border:1px solid #aa4729;background:#b3462f;line-height:1.3;font-size:1.04cqw;padding:.3em .12em .19em;letter-spacing:.11em;margin-top:1.35cqw;border-radius:2px;transform:rotate(-1.5deg)}
+.inscription:hover .author{background:#97331e}
+.verseCard{width:min(65vw,400px);text-align:center}
+.verseCard p{font-size:24px;letter-spacing:.1em;line-height:2}
+.verseCard div{margin:1em 0}
+.verseCard a,#more{color:var(--red);font-size:16px;text-decoration:none}
+.verseCard a:hover{text-decoration:underline}
+#line small{font-size:.7em;letter-spacing:.15em;color:#9e432e;margin-right:1.05em}
+#line{padding-left:0}
+.clue{font-size:clamp(19px,1.65cqw,25px);font-weight:600}
+#title{letter-spacing:.19em}
+.play.still:has(.victory[hidden]){display:grid;grid-template-columns:1fr;position:relative}
+.still .toolbar,.still .clue{grid-column:1;grid-row:1}
+.still .toolbar{margin:clamp(18px,2.13cqw,34px) 0 clamp(14px,1.62cqw,25px);pointer-events:none}
+.still .tools{pointer-events:auto}
+.still .clue{align-self:center}
+.still .rack{display:none}
+.still .right{grid-column:3}
+.still .foot{grid-row:2;grid-column:1}
+#go{white-space:normal;line-height:1.6}
+@media(max-width:820px){
+  .still .toolbar{display:flex;justify-content:space-between;margin:0}
+  .still .clue i{display:none}
+}
+@media(max-width:650px){
+  .inkcol{font-size:2.45cqw}
+  .author{font-size:1.6cqw}
+  .inscription{left:3%;top:4.2%}
+  .inscription.long .inkcol{font-size:2.24cqw}
+  .still .toolbar{margin:0 5vw}
+  .still .toolbar,.still .clue{grid-row:auto}
+  .still .foot{grid-row:auto}
+  .still .clue i{display:block}
+}
+/* Seven-character lines leave a breath of sky above the near trees. */
+.inscription.long{top:5%;left:3.15%;gap:.7cqw}
+.inscription.long .inkcol{font-size:1.53cqw;letter-spacing:.105em}
+.inscription.long .author{font-size:.95cqw}
+@media(max-width:650px){
+  .inscription.long{top:4%;left:2.3%}
+  .inscription.long .inkcol{font-size:1.94cqw;letter-spacing:.072em}
+  .inscription.long .author{font-size:1.27cqw}
+  .inscription:not(.long) .inkcol{font-size:2.31cqw}
+  .verseCard p{font-size:20px}
+}
+/* 诗眼只在读诗或试景时浮现，藏景册与导出保持素墨。 */
+#inscription .keychar{transition:color .38s}
+#inscription .inkcol:hover .keychar,#inscription.respond .keychar{color:#b33b20}
+.dark #inscription .inkcol:hover .keychar,.dark #inscription.respond .keychar{color:#ffbf75}
+.verseCard p.reading{font-size:16px;line-height:1.85;letter-spacing:.06em;border-top:1px solid var(--fine);padding:17px 0 15px;color:var(--soft)}
+.endnote{font-size:.93em;font-weight:500;letter-spacing:.09em}
+#picture.solved .keychar{color:inherit!important}
+@media(max-width:650px){.clue:has(.endnote){margin:16px 4vw}.clue:has(.endnote) i{display:none}.endnote{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="brand">
+      <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 105" fill="currentColor" aria-label="借景" role="img">
+<g transform="translate(3 -1) rotate(-3 47 55)">
+<path d="M24 6Q32 6 37 14L36 17Q31 22 24 35L23 37Q28 39 26 45C24 57 25 69 24 83L22 95Q20 100 17 96L14 85Q18 62 18 44L9 51L1 56C13 39 20 29 25 16Q28 11 24 6Z"/>
+<path d="M30 31Q40 32 68 25L82 21Q90 20 93 25C92 27 86 28 80 28Q55 31 38 37Q34 37 30 31Z"/>
+<path d="M41 14Q48 13 53 19L52 28L54 49L49 50L43 22ZM67 3Q73 3 79 8L80 12L77 18Q74 31 67 45L62 46Q67 28 68 15Q69 9 65 5Z"/>
+<path d="M24 53Q46 51 72 44L93 40Q103 40 106 47L103 49Q88 47 75 49Q54 52 38 58Q32 62 24 53Z"/>
+<path d="M38 62Q44 61 49 64Q64 61 77 56Q82 56 88 62L89 65C84 70 85 88 80 96Q76 101 72 95L69 91Q62 90 51 93L49 98Q45 101 42 93C43 82 42 68 38 62ZM50 69L50 78L63 73Q68 72 71 76Q61 81 50 82L51 89Q63 85 73 86L76 63Q65 65 50 69Z" fill-rule="evenodd"/>
+</g>
+<g transform="translate(117 1) rotate(-4 48 50)">
+<path d="M22 8L31 10Q53 7 64 3Q71 2 77 10Q71 19 69 29L65 34L60 31L37 34L33 38L29 35Q27 17 22 8ZM35 14L36 21L51 16Q55 15 58 19L36 25L37 30L61 25L64 9Z" fill-rule="evenodd"/>
+<path d="M42 33Q53 35 55 40L53 44L45 45Z"/>
+<path d="M1 49Q15 50 45 44L85 37Q95 37 99 44L94 46Q80 43 59 46Q31 49 13 55Q8 57 1 49Z"/>
+<path d="M25 56L34 57Q49 54 60 50Q64 49 70 55L71 58Q67 60 63 65L64 68L39 71L36 74L31 71Q30 61 25 56ZM38 67L55 63L59 56L36 61Z" fill-rule="evenodd"/>
+<path d="M43 69L52 68Q56 70 54 76L54 91Q53 99 48 101Q44 95 33 89L44 90Q48 89 46 77ZM24 74L31 77Q28 86 15 91L7 91Q20 81 24 74ZM66 73Q82 74 89 81Q93 90 88 91L84 90Z"/>
+</g>
+</svg>
+</h1>
+      <svg class="seal" viewBox="0 0 25 26" fill="none" aria-hidden="true">
+       <path d="M1.6 1.4L13 .8L23.5 1.5L24 11L23.5 24.4L15.8 24L1.4 24.4L.8 6Z" fill="currentColor"/>
+       <g stroke="#fff4da" stroke-width="1.5"><path d="M4 5V21H21V5M8 8V17H17V8M12.5 4V17M5 4H9M16 4H20"/></g>
+      </svg>
+      <span class="chapter" id="chapter"></span>
+    </div>
+    <nav aria-label="游戏菜单">
+      <button id="shelf" data-icon="grid" title="选关"><span>选关</span></button>
+      <button id="guide" data-icon="help" title="玩法"><span>玩法</span></button>
+      <i class="divider"></i>
+      <button id="sound" class="solo" aria-label="关闭音效" title="关闭音效"></button>
+      <button id="expand" class="solo" aria-label="全屏" title="全屏" data-icon="expand"></button>
+    </nav>
+  </header>
+  <section id="painting" aria-label="山水画卷">
+    <div id="picture">
+      <canvas id="scene" width="640" height="268" aria-label="山水画卷，点按或拖动景物"></canvas>
+      <button class="inscription" id="inscription" aria-label="查看诗句出处"></button>
+      <div id="imprint" aria-hidden="true">成景</div>
+    </div>
+  </section>
+  <section class="play" aria-label="移景">
+    <div class="clue" aria-live="polite"><i></i><span id="line"></span><i></i></div>
+    <div class="toolbar" id="toolbar">
+      <div class="left tools">
+        <button id="undo" title="撤回上一步" data-icon="undo"><span>撤回</span></button>
+        <button id="reset" title="从本景开头重新开始" data-icon="reset"><span>重置</span></button>
+      </div>
+      <div class="rack" id="rack"></div>
+      <div class="right tools">
+        <button id="hint" data-icon="lamp" title="循序提示"><span>提示</span></button>
+      </div>
+    </div>
+    <div class="victory" hidden>
+      <button id="again" data-icon="reset">再解一次</button>
+      <button id="next" class="strong">下一景</button>
+      <button id="keep" data-icon="save">收藏画卷</button>
+    </div>
+    <div class="foot">
+      <button id="progress" aria-label="打开二十四景目录"></button>
+    </div>
+  </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="inner">
+    <button id="close" class="solo" data-icon="close" aria-label="返回画卷" title="返回画卷"></button>
+    <h2 id="panelTitle"></h2>
+    <div id="content"></div>
+  </div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>// Hand-drawn pixel details for the landscape. All coordinates are local to the foot of each motif.
+(() => {
+  'use strict';
+  const ink = ['#152f31','#274748','#45615a','#82937a','#bec1a0','#f6eed9','#b54a2c','#ffc369'];
+  const round = Math.round, min = Math.min, max = Math.max, abs = Math.abs;
+  function quill(ctx, x, y, height, seed, direction, colours, size) {
+    const s = height / size, ox = round(x), oy = round(y), d = direction < 0 ? -1 : 1;
+    let state = (seed | 0) ^ 0x15a37bb7;
+    const rand = () => {
+      state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+      return (state >>> 0) / 4294967296;
+    };
+    const pick = (a,b) => a + Math.floor(rand() * (b - a + 1));
+    let colour;
+    const rect = (u,v,w,h,c) => {
+      if (colour !== c) { colour = c; ctx.fillStyle = colours?.[c] || ink[c]; }
+      ctx.fillRect(ox + (d > 0 ? u : 1-u-w), oy + v, w, h);
+    };
+    const dot = (u,v,c) => rect(u,v,1,1,c);
+    const z = n => round(s * n);
+    const box = (u, v, w, h, c) => rect(z(u),z(v),max(1,z(u+w)-z(u)),max(1,z(v+h)-z(v)),c);
+    const line = (x0,y0,x1,y1,c) => {
+      const n = max(1,abs(x1-x0),abs(y1-y0));
+      for (let i=0;i<=n;i++) dot(round(x0+(x1-x0)*i/n),round(y0+(y1-y0)*i/n),c);
+    };
+    const stroke = (u,v,a,b,c) => line(z(u),z(v),z(a),z(b),c);
+    const path = (c,...points) => {
+      for(let k=2;k<points.length;k+=2) stroke(points[k-2],points[k-1],points[k],points[k+1],c);
+    };
+    return {s,z,pick,rand,rect,dot,line,box,stroke,path};
+  }
+
+  // The boughs spread into small fans. Mottled ink washes along each fan stay on the pixel grid.
+  function pine(ctx,x,y,h=78,seed=1,dir=1,palette=ink) {
+    if (!(h>0)) return;
+    ctx.save();
+    const {s,z,pick,rand,rect,dot,line} = quill(ctx,x,y,h,seed,dir,palette,100);
+    for (let i=0;i<3;i++) rand();
+    const bend = rand()*.25-.125, reach = .9+rand()*.19;
+    const curve = pick(-6,8), swing = pick(-5,6);
+    const px = (u,v) => {
+      const drift = curve*Math.sin(v*.05) + swing*Math.sin(v*.088);
+      return round((u*reach-v*bend + drift * min(1,abs(v)/22) * max(0,1-abs(v+31)/62))*s);
+    };
+    if(h < 32) {
+      const tall=round(h), width=max(1,round(h*(.23+rand()*.19)));
+      const lean=pick(-1,1), u=round(width*.19), crook=pick(-1,1);
+      const mid=round(-tall*.46);
+      line(0,0,crook,mid,0);
+      line(crook,mid,lean+u,-tall+1,0);
+      function crown(a,b,r) {
+        const t=max(1,round(r*.32)), l=round(r*.84);
+        rect(a-l,b,2*l+1,1,0);
+        rect(a-r,b-1,2*r+1,1,1);
+        rect(a-l,b-1,max(1,r),1,0);
+        if(r>1) rect(a-l,b-2,2*l,1,2);
+        if(r>2) {
+          rect(a-t,b-3,2*t+1,1,2);
+          dot(a-t-1,b-2,1);
+          dot(a+t+1,b-2,1);
+          dot(a+pick(-l,l),b+1,0);
+          dot(a+pick(-l,l),b-3,1);
+        }
+      }
+      for(let k=0;k<(h<15?3:5);k++) {
+        const sign=(k%2?-1:1);
+        const v=round(-h*(.33+k*(h<15?.18:.12)));
+        const i=v>=mid?crook:round(crook+(lean+u-crook)*(v-mid)/(-tall-mid));
+        const w=max(1,round((1-k*.12)*width*(.63+.34*rand())));
+        const tip=i+sign*w;
+        const cy=v-round(h*(.04+.07*rand()));
+        line(i,v,tip,cy,0);
+        crown(tip,cy,max(1,round(w*.59)));
+      }
+      const cap=max(1,round(width*.51));
+      crown(lean+u,-tall+min(3,cap),cap);
+      ctx.restore();
+      return;
+    }
+
+    function limb(width,...pts) {
+      const n = pts.length/2-1;
+      for(let k=0;k<n;k++){
+        const i=k*2, a=px(pts[i],pts[i+1]), b=z(pts[i+1]),
+          u=px(pts[i+2],pts[i+3]), v=z(pts[i+3]);
+        const dx=u-a, dy=v-b, steps=max(1,abs(dx),abs(dy));
+        for(let j=0;j<=steps;j++){
+          const t=j/steps, amount=(k+t)/n;
+          const w=max(1,round(s*width*(1-.88*amount)));
+          const q=round(a+t*dx), r=round(b+t*dy), half=w>>1;
+          if(w<3) rect(q-half,r-half,w,w,0);
+          else {
+            rect(q-half+1,r-half,w-2,w,0);
+            rect(q-half,r-half+1,w,w-2,0);
+          }
+        }
+      }
+    }
+    // Exposed roots, split trunk, and a few leafless forks.
+    limb(5, 2,-6, -5,-3, -9,-3, -14,0);
+    limb(4, -1,-6, 5,-3, 7,-3, 10,-1, 14,0);
+    limb(4, 1,-5, 2,-1, 6,0);
+    limb(8, 0,-2, -1,-9, 1,-16, 8,-25, 10,-29, 10,-36, 6,-48,
+      6,-52, 11,-57, 11,-62, 8,-68, 8,-74, 13,-80, 16,-85, 16,-94);
+    limb(2, 9,-31, 14,-38, 21,-40, 25,-45);
+    limb(1, 17,-39, 21,-42, 21,-45);
+    limb(1, 10,-29, 13,-27, 16,-27);
+    limb(2, 6,-47, 1,-50, -2,-56, -7,-59, -11,-63);
+    limb(1, -3,-57, -4,-63);
+    limb(1.7, 9,-67, 15,-70, 20,-69, 26,-74);
+    limb(1, 21,-69, 21,-73, 23,-76);
+    // Give each bough its own outline. Coordinates of the last knot locate its spray.
+    const sprays=[];
+    function bough(w,span, ...pts) {
+      const n=pts.length;
+      const endX=pts[n-2]+=pick(-3,3), endY=pts[n-1]+=pick(-2,2);
+      const lowX=pts[n-4], lowY=pts[n-3];
+      limb(w,...pts);
+      const r=span*(.85+.24*rand());
+      limb(1.3,lowX,lowY, endX-round(r*.55),endY+1, endX-round(r*.68),endY-2);
+      limb(1.4,lowX,lowY, endX+round(r*.62),endY+1, endX+round(r*.72),endY-2);
+      sprays.push([endX,endY-2,r]);
+    }
+    bough(3.2,13, 9,-36, 5,-34, -1,-34, -9,-38, -12,-44);
+    bough(2.1,10, -2,-34, -9,-33, -18,-36, -24,-36, -28,-40);
+    bough(3.8,14, 7,-47, 14,-49, 28,-47, 37,-49, 39,-54);
+    bough(2.7,14, 28,-47, 39,-46, 46,-47, 52,-46, 59,-48, 63,-52);
+    bough(2,12, 46,-47, 49,-51, 49,-58);
+    bough(2.2,12, 12,-49, 16,-53, 18,-58, 23,-62);
+    bough(2.8,13, 11,-58, 5,-57, -6,-54, -13,-54, -17,-58);
+    bough(1.8,11, 5,-57, 2,-61, 1,-65);
+    bough(2.8,13, 9,-73, 16,-77, 21,-75, 30,-76, 36,-79);
+    bough(1.8,12, 19,-76, 22,-80, 25,-85);
+    bough(2.4,12, 13,-80, 8,-78, 1,-78, -6,-81);
+    bough(1.8,10, 8,-78, 4,-82, 3,-88);
+    bough(1.6,13, 14,-81, 14,-86, 16,-91);
+    if ((seed & 3)===1) bough(2.8,12, 6,-22, -2,-20, -9,-22, -15,-28, -20,-29);
+    if ((seed & 3)===2) bough(2.1,12, 35,-48, 42,-44, 50,-41, 55,-42);
+    if (h>=58) {
+      function grain(c,...pts) {
+        for(let n=2;n<pts.length;n+=2) line(px(pts[n-2],pts[n-1]),z(pts[n-1]),px(pts[n],pts[n+1]),z(pts[n+1]),c);
+      }
+      grain(1,-7,-3,-3,-4,-2,-9,-2,-13,2,-20,6,-25,8,-30,8,-37,5,-46,4,-51,8,-56);
+      grain(2,-10,-3,-6,-4,-3,-7,-3,-10);
+      grain(2,-2,-14,0,-17,5,-23);
+      grain(1,0,-4,0,-10,2,-15,5,-18);
+      grain(2,7,-27,8,-31,8,-33);
+      grain(2,7,-39,5,-46);
+      grain(1,1,-3,4,-3,8,-1);
+      grain(1,8,-53,11,-57,9,-59);
+      grain(2,11,-49,15,-50,21,-49);
+      grain(1,24,-48,32,-48,38,-50);
+      grain(1,-3,-35,-7,-37,-10,-40);
+      grain(1,10,-59,9,-66,7,-69);
+      grain(2,7,-74,13,-81);
+      grain(1,13,-77,21,-76,28,-76);
+    }
+    function tuft(cx,cy,width,depth,light) {
+      const rx=max(2,round(width*s)), ry=max(1,round(depth*s));
+      const noise=pick(0,6);
+      // Bottoms broken up into dark needles, upper curves rendered as lit dabs.
+      for(let i=-rx;i<=rx;i++) {
+        let dome=Math.sqrt(max(0,1-(i/rx)**2));
+        let a=cy-round((.25+.72*dome)*ry)+pick(-1,0);
+        const b=cy+round(ry*.35*dome)+pick(0,1);
+        const column=cx+i;
+        rect(column,a,1,b-a+1,0);
+        const end=max(1,round((b-a)*(.45+.32*rand())));
+        rect(column,a,1,end,1);
+        if(rand()<.76) rect(column,a,1,max(1,round(end*.55)),2);
+        if((i+rx+noise)%4<2 && rand()<light) {
+          rect(column,a-1,1,1,pick(0,5)===0?3:2);
+        }
+        if(s>.6 && rand()<.3) dot(column,b+1,0);
+      }
+      if(s>.7) {
+        for(let i=0;i<rx*.6;i++) {
+          const sign=rand()<.5?-1:1;
+          const u=cx+sign*pick(round(rx*.55),rx+1), v=cy-pick(0,ry-1);
+          dot(u,v,1);
+          if(rand()<.55)dot(u+sign,v-1,2);
+        }
+      }
+    }
+    for(const [u,v,w] of sprays) {
+      const a=px(u,v), b=z(v), depth=w*.38;
+      tuft(a-z(w*.52),b+z(.6),w*.55,depth*.75,.18);
+      tuft(a+z(w*.52),b,w*.54,depth*.84,.34);
+      tuft(a+z(w*(rand()*.43-.3)),b-z(1.4),w*.67,depth*1.04,.78);
+      if(h>=60) {
+        tuft(a+z(w*(rand()>.5?.8:-.85)),b+z(2),w*.26,depth*.48,.25);
+      }
+    }
+    ctx.restore();
+  }
+
+  // Courses of glazed tile, rising from the ridge out to two flared eaves.
+  function roof(p, base, half, rise, flare, details, top=0) {
+    const {z,rect,dot,line}=p;
+    const r=max(2,z(half)), cy=z(base), dy=max(2,z(rise)), f=max(1,z(flare));
+    const ridge=z(top);
+    for(let i=-r;i<=r;i++){
+      const t=max(0,(abs(i)-ridge)/(r-ridge));
+      const upper=cy-dy+round((dy-max(1,z(2)))*(1-(1-t)**2.15)-f*t**4.5);
+      const edge=cy-round(f*t**4);
+      const e=cy+1-round(f*t**3.5);
+      rect(i,upper,1,max(1,e-upper+1),0);
+      if(t<.92) {
+        const shade=(i<0?2:1);
+        if(edge-upper>2) rect(i,upper,1,edge-upper-1,shade);
+        if(details && edge-upper>3 && !(i%3)) rect(i,upper+1,1,edge-upper-2,i<0?1:0);
+        if(details && !(i%2)) dot(i,edge,1);
+      }
+      dot(i,upper,i<=0 || t>.75?3:2);
+      if (t>.56 && t<.91 && !((i+r)%3)) dot(i,e+1,0);
+    }
+    for(const sign of [-1,1]){
+      line(sign*(r-1),cy-f+1,sign*(r+1),cy-f-1,0);
+      dot(sign*(r+1),cy-f-2,1);
+      if (details) {
+        dot(sign*(r-1),cy-f-2,2);
+        dot(sign*(r-2),cy-f-3,1);
+        dot(sign*(r-3),cy-f-2,3);
+      }
+    }
+  }
+
+  function lantern(p,u,v,scale) {
+    const {z,rect}=p, a=z(u), b=z(v), r=max(1,z(scale)), l=max(1,z(scale*1.6));
+    rect(a,b-2,1,2*l+5,0);
+    rect(a-r,b,r*2+1,2*l,6);
+    rect(a-r+1,b,r*2-1,2*l,7);
+    rect(a-r+1,b-1,2*r-1,1,0);
+    rect(a-r+1,b+2*l,2*r-1,1,0);
+    rect(a,b+2*l+1,1,2,6);
+  }
+
+  function pavilion(ctx,x,y,h=44,seed=1,dir=1,palette=ink) {
+    if (!(h>0)) return;
+    ctx.save();
+    const p=quill(ctx,x,y,h,seed,dir,palette,44),{box,path}=p;
+    // Worn stone plinth and steps.
+    box(-24,-3,49,4,0);
+    box(-26,-4,53,2,1);
+    box(-25,-4,48,1,3);
+    box(-23,-2,12,1,2);
+    box(12,-2,9,1,2);
+    box(-9,-3,19,4,2);
+    box(-10,-2,21,1,3);
+    box(-11,0,23,1,3);
+    // Interior screen and side railings.
+    for (const side of [-1,1]) {
+      const u=side>0?7:-20;
+      box(u,-8,14,4,1);
+      box(u,-7,14,2,2);
+      box(u,-8,14,1,3);
+      for(let a=9;a<=19;a+=3) box(side*a,-9,1,5,0);
+      box(u,-5,14,1,0);
+      box(u,-9,14,1,0);
+      for(const a of [8,20]) {
+        box(side*a-1,-22,2,18,0);
+        box(side*a-1,-18,1,12,1);
+        box(side*a-2,-6,4,2,0);
+        box(side*a-2,-20,4,2,1);
+        box(side*a-2,-19,4,1,0);
+      }
+      path(0,side*20,-15,side*16,-19,side*11,-19,side*8,-16);
+      path(0,side*8,-17,side*6,-19,side*4,-19);
+      path(0,side*20,-17,side*23,-20,side*26,-21);
+      box(side*25,-22,1,6,0);
+      lantern(p,side*25,-17,1.4);
+    }
+    box(-25,-23,51,4,0);
+    box(-22,-21,45,1,2);
+    box(-19,-20,39,1,1);
+    box(-5,-21,11,4,0);
+    box(-4,-21,9,1,3);
+    for(const u of [-2,0,2]) box(u,-19,1,1,4);
+    for(let a=-24;a<25;a+=4) box(a,-23,2,3,0);
+    roof(p,-24,33,13,6,true,1);
+    path(1,-7,-32,0,-36,7,-32);
+    box(-1,-39,3,3,0);
+    box(-4,-38,9,1,0);
+    box(-2,-39,5,1,1);
+    box(-1,-42,3,3,0);
+    box(0,-44,1,3,0);
+    box(-1,-42,1,1,3);
+    box(0,-41,1,1,4);
+    ctx.restore();
+  }
+
+  function pagoda(ctx,x,y,h=80,seed=1,dir=1,palette=ink) {
+    if (!(h>0)) return;
+    ctx.save();
+    const p=quill(ctx,x,y,h,seed,dir,palette,80), {box}=p;
+    box(-14,-2,29,3,0);
+    box(-15,-3,31,2,1);
+    box(-16,-4,33,1,3);
+    box(-5,-4,11,5,2);
+    for(let j=0;j<5;j++) {
+      const v=[-4,-19,-32,-44,-55][j], r=12-j, floor=[13,10,10,9,8][j], e=v-floor;
+      box(-r,e,2*r+1,floor,0);
+      box(-r+1,e+2,2*r-2,floor-3,2);
+      box(-r+1,e+2,r,floor-3,3);
+      box(-r+2,e+2,2*r-4,1,0);
+      if(j===0) {
+        box(-3,v-8,7,8,0);
+        box(-2,v-9,5,1,0);
+        for(let a of [-8,8]) box(a-1,v-7,3,5,1);
+        for(let a of [-5,5]) box(a-1,v-10,2,10,0);
+      } else {
+        for(let i=-1;i<=1;i++) {
+          const u=round(i*r*.55);
+          box(u-1,e+3,3,floor-4,0);
+          box(u,e+4,1,max(1,floor-6), ((j+i+seed)%5) ? 4 : 7);
+        }
+        box(-r-2,v-2,2*r+5,3,0);
+        box(-r-2,v-2,2*r+5,1,2);
+        if(h>65)for(let a=-r;a<=r;a+=3) box(a,v-3,1,2,0);
+      }
+      box(-r-2,e+1,2*r+5,2,0);
+      box(-r-1,e+2,2*r+3,1,1);
+      for(let a=-r;a<=r;a+=4) box(a,e+1,2,2,0);
+      roof(p,e,18-j*1.2,j===4?8:5,2.5,false,j===4?0:5);
+    }
+    box(-2,-72,5,2,0);
+    box(0,-80,1,9,0);
+    for(let v=-77;v<=-73;v+=2) box(-1,v,3,1,0);
+    box(-1,-77,1,1,3);
+    ctx.restore();
+  }
+
+  function boat(ctx,x,y,h=18,seed=1,dir=1,palette=ink) {
+    if (!(h>0)) return;
+    ctx.save();
+    const p=quill(ctx,x,y,h,seed,dir,palette,18),{box,path,stroke}=p;
+    // Woven bamboo hood with tied ribs and an open, shadowed prow.
+    for(let u=-16;u<=8;u++) {
+      const k = u<-11 ? -11-u : u>3 ? u-3 : 0;
+      const rise=round(.30*k*k);
+      box(u,-15+rise,1,max(1,11-rise),1);
+      box(u,-15+rise,1,1,0);
+      if(u<4) {
+        box(u,-14+rise,1,max(1,7-rise),3);
+        box(u,-14+rise,1,2,4);
+        if(u%4===0) box(u,-14+rise,1,9-rise,2);
+        box(u,-7,1,3,2);
+      }
+    }
+    box(-11,-12,5,1,4);
+    box(-4,-12,3,1,4);
+    for(let i of [-13,-6,1]) path(1,i-2,-5,i-2,-10,i,-14,i+1,-15);
+    path(0,-16,-5,-14,-12,-12,-14,-8,-15,4,-15,7,-12,9,-5);
+    box(3,-11,6,6,0);
+    box(4,-12,3,1,0);
+    stroke(2,-11,2,-6,0);
+    path(0,13,-5,13,-18,18,-18);
+    stroke(17,-18,17,-14,0);
+    lantern(p,17,-14,1.3);
+    // Stern sweep and the interrupted highlight along the gunwale.
+    stroke(-31,0,-14,-11,1);
+    stroke(-32,0,-29,-1,0);
+    stroke(-22,-5,-21,-11,0);
+    box(-23,-7,7,1,0);
+    box(-22,-6,7,2,0);
+    box(-22,-5,44,4,0);
+    box(-18,-2,38,2,0);
+    box(-23,-6,46,1,1);
+    box(-23,-5,44,1,3);
+    box(-15,-3,31,1,1);
+    box(-14,-5,10,1,4);
+    box(8,-5,7,1,4);
+    for(let sign of [-1,1]) {
+      for(let a=20;a<=27;a++) {
+        const i=a-20, v=-6-round(i*i*.07);
+        box(a*sign,v,1,max(2,6-round(i*.56)),0);
+        if (a>21)box(a*sign,v+1,1,1,2);
+      }
+    }
+    path(0,22,-6,26,-9,29,-11);
+    path(0,-20,-5,-25,-7,-27,-10);
+    box(22,-7,4,1,3);
+    ctx.restore();
+  }
+  window.Brush={pine,pavilion,pagoda,boat};
+})();
+
+;
+// 借景 · 像素皴法。画稿按 640 × 268 的格子落笔，静景分层缓存。
+(() => {
+'use strict'
+const W=640,H=268,horizon=172,space=45,mid=320
+const {round:R,floor:F,ceil:C,abs:A,max:M,min:N,sin,cos,sqrt,pow}=Math
+const day=['#f3e9d3','#fff2d6','#d5d9bf','#adc6b5','#86ada2','#618f87','#40716b','#235253','#153a3d','#0e2d32','#bdd2bc','#699790','#ea6640','#b44328','#fff5d9','#ffbc5b']
+const night=['#263f55','#637f8c','#96a6a7','#788e95','#5b7887','#415f73','#2d4e62','#203c52','#142c3d','#0c2031','#788e99','#30556a','#f1c26f','#cd5740','#fff3cc','#ffbb55']
+const fall=['#f3d7b9','#ffe5be','#e1c4a3','#c0ac8c','#9a9783','#788573','#546e64','#3c5450','#263e40','#182e34','#e7c29b','#7b9790','#e65b32','#b3462b','#fff2d9','#ffba4b']
+const snow=['#87a7ba','#dde2dc','#eff3e8','#c1d5d6','#9ebbc2','#749ca9','#537c91','#36566c','#223f56','#152e44','#c6dad9','#6a98ab','#fcdda0','#d04b37','#fffbe3','#ffbf5c']
+const themes=[day,night,fall,snow]
+let P=day,seed=1,L,ctx,sky,far,front,land,water,sprites={}
+const buf=(w=W,h=H)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
+function rand(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296}
+const n=(a,b)=>a+F(rand()*(b-a+1))
+const mix=(c,d,t)=>{
+  const x=parseInt(c.slice(1),16),y=parseInt(d.slice(1),16),r=1-t
+  return '#'+((1<<24)+(R((x>>16)*r+(y>>16)*t)<<16)+(R((x>>8&255)*r+(y>>8&255)*t)<<8)+R((x&255)*r+(y&255)*t)).toString(16).slice(1)
+}
+const setPal=(p)=>[p[9],p[8],p[7],p[6],p[4],p[14],p[13],p[15]]
+function tint(depth,alpha=1){
+  const palette=setPal(P)
+  if(depth)for(let i=0;i<5;i++)palette[i]=mix(P[M(3,9-depth-i)],P[1],1-alpha)
+  return palette
+}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(R(x),R(y),M(1,R(w)),M(1,R(h)))}
+function line(x,y,a,b,c){
+  const k=M(A(a-x),A(b-y),1)
+  for(let j=0;j<=k;j++)box(x+(a-x)*j/k,y+(b-y)*j/k,1,1,c)
+}
+function strip(y,z,c,d,w=W,x=0){
+  const g=ctx.createLinearGradient(0,y,0,z)
+  g.addColorStop(0,c);g.addColorStop(1,d);box(x,y,w,z-y,g)
+}
+function oval(x,y,w,h,c){
+  for(let j=-h;j<=h;j++){
+    const a=F(w*sqrt(1-j*j/((h+.32)*(h+.32))))
+    box(x-a,y+j,2*a+1,1,c)
+  }
+}
+function glow(x,y,r,col,power=.3){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,col);g.addColorStop(1,col+'00')
+  ctx.save();ctx.globalAlpha*=power;box(x-r,y-r,r*2,r*2,g);ctx.restore()
+}
+// Layered contours use a seeded displacement at several scales. In the closer
+// washes the vertical ledges are retained as clusters instead of smooth gradients.
+function contour(points,rough=1) {
+  let top=[]
+  function edge(x,y,a,b){
+    if(a-x<=1){top[x]=R(y);top[a]=R(b);return}
+    const m=(x+a)>>1, w=a-x
+    const h=y+(b-y)*(m-x)/w + (rand()-.5)*rough*pow(w,.6)
+    edge(x,y,m,h);edge(m,h,a,b)
+  }
+  for(let i=0;i<points.length-2;i+=2)edge(points[i],points[i+1],points[i+2],points[i+3])
+  return top
+}
+function mountain(path,bottom,depth,rough=1,style={}){
+  const a=path[0],end=path[path.length-2],t=contour(path,rough),tone=P[depth]
+  const shades=[mix(tone,P[1],.23),mix(tone,P[1],.115),tone,mix(tone,P[8],.14),mix(tone,P[9],.26)]
+  const treePal=tint(8-depth,.85)
+  let d=0,k=0,len=1,layer=buf(W,bottom+2),save=ctx
+  ctx=layer
+  const sunlight=style.facing||1
+  for(let x=a;x<=end;x++){
+    let y=t[x],hh=bottom-y
+    if(hh<=0)continue
+    box(x,y,1,hh,tone)
+    if(!style.flat){
+      if(x>=k){
+        k=x+n(2,10);len=rand()*.58+.29
+        const slope=(t[N(end,x+3)]-t[M(x-3,a)])*sunlight
+        d=N(4,M(0,n(1,3)+(slope>3?-1:slope<-2?1:0)))
+      }
+      box(x,y,1,hh*len+n(-1,1),shades[d])
+      if(rand()<.4)box(x,y+n(1,4),1,hh*rand()*.59,shades[n(0,3)])
+    }
+  }
+  if(!style.flat){
+    for(let i=0;i<(end-a)*.7;i++){
+      const x=n(a,end),y=t[x]+n(0,13),hh=bottom-y,drift=rand()<.65?1:-1
+      if(hh<4)continue
+      let xx=x,yy=y
+      const c=shades[n(0,4)], h=hh*rand()*.85,w=n(1,3)
+      for(let j=0;j<h;j+=2){
+        if(xx>=a&&xx<=end&&yy>=t[xx])box(xx,yy,w,2,c)
+        if(rand()<.45)xx+=drift
+        yy+=2
+      }
+    }
+    for(let i=0;i<(end-a)*.34;i++){
+      let x=n(a,end),y=t[x]+(rand()<.48?0:n(2,22)),c=rand()<.62?shades[4]:shades[1]
+      for(let j=0;j<n(2,5);j++){
+        if(y>=bottom-1)continue
+        box(x+n(-3,3),y+n(-2,2),n(1,3),n(1,2),c)
+      }
+    }
+    if(P===snow)for(let x=a;x<end;x++)box(x,t[x],1,n(1,3),P[2])
+  }
+  if(style.trees)for(let i=0;i<(end-a)*style.trees;i++){
+    let x=n(a,end),y=t[x]+n(1,6)
+    if(y>bottom-3)continue
+    const h=n(4,style.tall||10)
+    Brush.pine(ctx,x,y,h,n(1,1000),n(0,1)?1:-1,treePal)
+  }
+  if(style.fog){
+    ctx.globalCompositeOperation='source-atop'
+    ctx.globalAlpha=style.fog
+    strip(style.start||bottom-66,bottom,P[2]+'00',P===night?P[3]:P[1])
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'
+  }
+  ctx=save;ctx.drawImage(layer.canvas,0,0)
+  return t
+}
+function cloudWisp(x,y,w,c,amplitude=4){
+  box(x,y,w,1,c)
+  for(let j=0;j<w/6;j++){
+    const xx=n(0,w),h=n(1,amplitude)
+    box(x+xx,y-h+1,n(4,22),h,c)
+  }
+  box(x+n(-15,15),y+2,w*.45,1,c)
+}
+function mist(y,h=4){
+  for(let i=0;i<21;i++){
+    const x=n(-45,W-40)
+    ctx.globalAlpha=.1+rand()*.28
+    cloudWisp(x,y+n(-h,h),n(12,89),P===night?P[3]:P[1],n(1,3))
+  }
+  ctx.globalAlpha=1
+}
+function drawSky(){
+  ctx=sky
+  strip(0,horizon,P[0],P[1])
+  if(P===night||P===snow){
+    for(let i=0;i<145;i++){
+      ctx.globalAlpha=rand()*.65+.12
+      box(n(0,W),n(0,147),1,1,P[14])
+    }
+  }
+  for(let i=0;i<36;i++){
+    ctx.globalAlpha=rand()*.26+.045
+    let x=n(-80,W-10),y=n(1,149)
+    cloudWisp(x,y,n(20,136),rand()>.45?P[14]:P[2],n(1,3))
+  }
+  ctx.globalAlpha=1
+  for(let i=0;i<3800;i++){
+    const x=n(0,W),y=n(0,horizon)
+    box(x,y,1,1,rand()<.5?'#35251c09':'#fffff528')
+  }
+}
+function drawRange(){
+  ctx=far
+  const alt=L.idx%6
+  let path=[-5,114]
+  for(let x=12;x<660;x+=n(13,29)) {
+    let a=R(24*sin(x/67+L.idx*.71)+8*sin(x*.06))
+    // The register of the luminaries stays clear.
+    path.push(x,M(99,122+n(-10,10)+a))
+  }
+  if(!alt)path=[-3,115,162,121,208,128,234,110,256,101,268,111,281,107,295,121,315,128,331,125,347,142,368,138,398,126,410,131,473,104,647,111]
+  if(alt===3)path=[-3,115,185,135,235,145,251,131,273,150,329,162,350,142,375,136,412,146,450,140,498,127,646,98]
+  if(alt===5)path=[-4,118,143,126,175,120,212,122,232,111,268,130,293,152,317,149,355,145,389,128,411,136,457,112,540,116,643,87]
+  mountain(path,164,2,1.25,{fog:.96,start:95})
+  const A=n(-9,14), B=n(0,11)
+  const valley=[0,8,-9,22,13,6][alt],tall=[0,-12,9,27,0,-16][alt]
+  mountain([-4,109,38,120,85,99+A,103,78+B+valley,115,84+B+valley,128,113,153,102+B,175,121,183,116,216,132,239,124,277,151,304,147,369,171],171,3,1.3,{fog:.95,facing:1,start:106})
+  mountain([253,171,277,161,306,154,336,157,365,134+B,383,137+B,403,111,416,101,432,115,448,117,477,95,490,110,512,93+tall,528,79+tall,535,84+tall,548,81+A+tall,564,96+A+tall,582,87+tall,610,44+B+tall,646,54],170,3,1.36,{fog:.93,facing:-1,start:80})
+  mist(138)
+  // Main shoulders of the valley
+  mountain([-4,123,21,110,48,127,68,111,74,92+B+valley,87,88+B+valley,107,115,122,130,146,118,162,143,186,132,220,150,256,160,293,171],172,4,1.4,{fog:.93,start:101,trees:.12})
+  mountain([325,172,388,150,406,142,438,126,449,130,467,110,480,105+B,507,121,510,106+tall,523,91+tall,536,87+B+tall,551,101+B+tall,565,104+tall,583,106+tall,595,87+tall,617,56-A+tall,646,39+tall],172,4,1.4,{fog:.96,facing:-1,start:82,trees:.12})
+  mist(152,5)
+  mountain([354,172,413,158,447,157,482,138,495,142,526,115,540,110,565,115+B+tall,579,111+tall,589,98+tall,607,91+tall,628,70+tall,648,91+tall],172,5,1.4,{fog:.92,facing:-1,start:102,trees:.23})
+  mountain([-5,124,36,130,71,112+B,94,123,102,142,129,137,167,157,180,149,208,158,226,164,270,172],172,5,1.35,{fog:.85,trees:.22})
+  mist(165,3)
+  // Tree-covered foothills reach into the water.
+  mountain([-4,144,24,126,53,138,82,151,120,157,132,164,162,161,193,170,233,173],173,6,1.1,{fog:.72,start:142,trees:.31,tall:12})
+  mountain([411,173,449,167,467,165,497,161,518,153,537,157,560,138,602,120,638,134,647,136],173,6,1.15,{fog:.75,start:138,trees:.28,tall:10})
+  if(!L.quietSky&&P!==night&&!L.keys.includes('g')) {
+    for(const [x,y,z] of [[193,62,4],[207,67,3],[215,56,4],[185,70,2],[230,55,2],[240,49,3],[249,49,2]]){
+      bird(x+(alt?29:0),y-(alt?11:0),z,P[7])
+    }
+  }
+  // Trees and buildings are always outside the movable section.
+  const perch=L.keys.includes('t')||alt===2||alt===4
+  let towerX=564,base=133+R(A/3)
+  mountain([462,175,495,170,516,157,530,157,547,base,557,base-1,580,base,590,149,613,125,647,118],176,7,1.5,{fog:.47,start:138,facing:-1,trees:.24,tall:11})
+  if(!L.mirror&&!perch&&alt!==3){
+    Brush.pagoda(ctx,towerX,base,alt===0?72:57,n(0,5),-1,tint(2))
+  }else if(!L.mirror&&!L.keys.includes('p')&&alt!==3){
+    Brush.pavilion(ctx,towerX,base,36,n(0,5),-1,tint(2))
+  }
+  for(let i=0;i<10;i++){
+    let x=n(514,604)
+    if(Avoid(x,towerX,16))continue
+    Brush.pine(ctx,x,base+(x<towerX?19:6),n(13,31),n(0,20),-1,tint(2))
+  }
+  if(!L.mirror&&!L.quietSky&&!L.keys.includes('b')&&alt%2===0&&!L.start.lamps) Brush.boat(ctx,188,172,7,1,1,tint(3))
+  for(let i=0;i<16;i++){
+    const x=n(-40,W-10),y=n(171,174)
+    box(x,y,n(9,42),1,P[2])
+  }
+}
+function Avoid(x,z,r){return A(x-z)<r}
+function bird(x,y,z,c){
+  for(let i=0;i<=z;i++){
+    const j=R(z*(.52*sqrt(i/z)+.19*i/z))
+    box(x+i,y-j,1,1,c)
+    box(x-i,y-j+(i>z*.5?1:0),1,1,c)
+    if(i<z*.7&&z>3)box(x+i,y-j+1,1,1,c)
+  }
+}
+function reflection(canvas,base,len,opacity,x=0,w=W) {
+  ctx.save();ctx.globalAlpha=opacity
+  for(let j=0;j<len;j++){
+    const b=j/len,d=n(-1,1)+R(sin(j*.75)*2.2*b+n(-4,4)*b)
+    ctx.globalAlpha=opacity*(1-b*.9)*(rand()<.22?.29:1)
+    ctx.drawImage(canvas,x,M(0,base-1-j),w,1,x+d,base+j,w,1)
+  }
+  ctx.restore()
+}
+function lake(){
+  ctx=water
+  strip(horizon,H,P[10],P[11])
+  strip(horizon,horizon+53,P[1]+'cd',P[1]+'00')
+  reflection(far.canvas,175,85,.45)
+  for(let i=0;i<930;i++){
+    const x=n(0,W),y=n(173,H),w=n(2,24),p=(y-173)/(H-173)
+    ctx.globalAlpha=.08+rand()*.32
+    box(x,y,w*(.34+p*.95),1,rand()>.52?P[14]:P[6])
+    if(rand()<.25)box(x+w+3,y,n(2,6),1,P[14])
+  }
+  ctx.globalAlpha=1
+}
+function stone(x,y,w,h,depth){
+  const p=P[depth],left=mix(p,P[4],.36),right=mix(p,P[9],.7)
+  let a=x-w/2,b=x+w/2
+  const d=n(-2,2),m=n(11,38)*.01, top=P===snow?P[2]:mix(p,P[3],.3)
+  for(let i=0;i<h;i++){
+    const j=i/h,k=x+w*(.15+m*(j-.5))+d
+    let l=R(a+w*M(.3-j,0)+rand()*2+(1-j)*d),r=R(b-w*M(.17-j/2,0)+rand()*1)
+    box(l,y+i-h,r-l,1,p)
+    if(i<h*.2)box(l,y+i-h,r-l-(rand()*w*.2),1,top)
+    else{
+      box(l,y+i-h,M(1,w*.1-j*2+n(-1,2)),1,left)
+      box(k,y+i-h,M(1,r-k),1,right)
+      if(rand()<.55)box(n(R(l),R(k)),y+i-h,n(1,3),1,left)
+    }
+  }
+}
+function bush(x,y,z){
+  const s=P===fall||P===day&&rand()<.27
+  const hues=s?[P[13],mix(P[13],P[12],.75),mix(P[12],P[15],.45),P[7]]:[P[8],P[7],P[6],P===snow?P[2]:P[5]]
+  for(let j=0;j<z*3;j++){
+    let a=n(-z,z),b=n(-R(z*.66),0),u=F(-b/z*3)
+    let q=u+n(0,1)
+    box(x+a,y+b,n(2,5),n(1,3),hues[N(q,3)])
+    if(rand()<.5)box(x+a+3,y+b-1,1,1,hues[2])
+  }
+}
+// Each season uses a different silhouette to frame the bank.
+function bamboo(){
+  const ink=P[9],leaf=(x,y,d,h,c)=>{
+    for(let j=0;j<h;j++){
+      const f=j/h
+      box(x+R(d*(f*.72+sin(f*1.56)*.28)),y+j,N(4,1+sin(f*3.14)*3),1,c)
+    }
+  }
+  for(let j=0;j<8;j++){
+    let x=n(-16,51),y=225,len=n(51,125),lean=n(-18,26),c=P[j>3?9:8]
+    for(let i=0;i<len;i++){
+      let u=x+lean*i/len+sin(i*.04)*2,v=y-i
+      box(u,v,2,1,c)
+      if(i%18===6){
+        box(u-1,v,4,1,P[7])
+        const d=n(0,2)?1:-1
+        let a=u+d*n(12,26),b=v-n(10,16)
+        line(u,v,a,b,c)
+        for(let k=0;k<5;k++){
+          const xx=a-k*d*3,yy=b+k*2
+          leaf(xx,yy,d*n(-5,17),n(7,22),k===3?P[7]:c)
+          if(k===0||k===2)leaf(xx,yy-6,d*n(6,14),10,c)
+        }
+      }
+    }
+  }
+}
+function branch(winter){
+  const bark=P[9],accent=winter?'#d44f3d':'#b53622'
+  function blossom(x,y,size){
+    if(winter){
+      for(let i=0;i<n(1,4);i++){
+        let a=x+n(-5,5),b=y+n(-4,4),c=rand()<.57?accent:'#ed7962'
+        box(a-2,b-1,5,2,c);box(a-1,b-2,2,5,c)
+        box(a,b,1,1,P[15])
+      }
+      if(rand()<.65)box(x-6,y+1,n(3,9),2,P[2])
+    }else{
+      const w=R(size*1.4)
+      for(let i=0;i<size*5;i++){
+        const u=n(-w,w),v=n(-size,size),c=v>3?n(0,1):n(1,4)
+        const palette=['#642a24','#8c3622','#ab3c1f','#c85523','#e88031']
+        if(A(u)+A(v)>w*1.27)continue
+        box(x+u,y+v,n(1,4),n(1,3),palette[c])
+        if(rand()<.25)box(x+u-3,y+v+2,1,1,palette[c])
+      }
+    }
+  }
+  function limb(nodes,r){
+    let steps=nodes.length/2-1
+    for(let j=0;j<steps;j++){
+      const [x,y,u,v]=nodes.slice(j*2,j*2+4),h=M(A(u-x),A(v-y))
+      for(let i=0;i<=h;i++){
+        const t=i/h,b=M(1,R(r*(1-(j+t)/steps))),a=x+(u-x)*t,o=y+(v-y)*t
+        box(a-b*.5,o-b*.5,b+1,b+1,bark)
+        if(b>2&&rand()>.18)box(a-b*.5,o-b*.5,b/2,1,P[7])
+        if(winter&&b>=4&&rand()<.84)box(a-b*.5,o-b*.5-1,b/1.2,2,P[2])
+      }
+      if(j===steps-1||j>=steps*.4){
+        const d=n(0,3)?1:-1,xx=u+n(7,18)*d,yy=v+n(-13,8)
+        line(u,v,xx,yy,bark)
+        const tx=xx+n(3,10)*d,ty=yy+n(-12,-4)
+        line(xx,yy,tx,ty,bark)
+        blossom(tx,ty,n(5,10));blossom(xx,yy,n(5,11))
+        if(!winter||rand()<.4)blossom(u,v,n(6,12))
+      }
+    }
+  }
+  limb([25,224,22,211,32,195,28,177,36,151,51,139,59,120,75,114],13)
+  limb([30,197,39,183,58,180,79,163,100,161],8)
+  limb([30,180,23,166,11,161,4,143,12,124],8)
+  limb([36,154,56,155,69,148,81,148],4)
+  limb([53,137,49,122,35,108],4)
+  limb([29,178,40,170,53,166],3)
+  limb([36,203,64,201,82,189],4)
+}
+function shores(){
+  ctx=front
+  const alt=L.idx%6
+  // Island rock flanks
+  mountain([-5,151,31,168,51,171,82,189,114,188,144,199,171,202],202,7,1.28,{fog:.37,start:162,trees:.19,tall:17})
+  mountain([493,195,526,187,537,180,551,176,590,167,610,141,646,125],195,7,1.25,{fog:.21,start:156,trees:.25,tall:22})
+  reflection(front.canvas,202,60,.61,0,175)
+  reflection(front.canvas,195,62,.5,486,154)
+  if(!L.mirror&&(alt===1||alt===3)){
+    Brush.pavilion(ctx,86,191,34,7,-1,tint(1))
+  }
+  // Curved old pine on the near bank.
+  const side=alt===1||alt===3||alt===5
+  function bank(right,main){
+    ctx.save()
+    if(right){ctx.translate(W,0);ctx.scale(-1,1)}
+    mountain([-3,main?186:211,29,main?197:215,52,main?210:223,62,220,93,231,115,238,135,248,159,260,191,267,215,273],H,8,1.5,{})
+    for(let i=0;i<32;i++){
+      let xx=n(0,154), yy=R(201+xx*.43+n(4,19))
+      stone(xx,yy,n(12,37),n(4,16),n(8,9))
+      if(rand()<.58)bush(xx,n(yy-13,yy-5),n(4,12))
+    }
+    if(main&&P===night&&alt!==3){
+      bamboo()
+    }else if(main&&(P===fall||P===snow)&&alt!==2){
+      ctx.save();ctx.translate(0,right?0:13);branch(P===snow);ctx.restore()
+    }else if(main){
+      Brush.pine(ctx,29,213,101+(alt===0?0:n(-10,9)),n(1,50),1,tint(0))
+      Brush.pine(ctx,-3,224,69,n(1,50),1,tint(0))
+      Brush.pine(ctx,87,231,39,2,1,tint(0))
+    }else{
+      Brush.pine(ctx,4,222,72,13,1,tint(0))
+      Brush.pine(ctx,48,235,43,n(1,50),1,tint(0))
+    }
+    mountain([-4,213,32,220,48,231,73,236,104,255,116,254,163,270],H,9,2)
+    for(let j=0;j<26;j++){
+      let xx=n(-3,153),yy=R(222+xx*.33+n(0,14))
+      stone(xx,yy,n(9,33),n(4,18),9)
+      if(rand()<.5)bush(xx,yy-11,n(5,11))
+    }
+    for(let i=0;i<48;i++){
+      const x=n(0,148), y=n(248,273), h=n(2,13)
+      for(let j=0;j<6;j++){
+        const dx=n(-6,6)
+        line(x,y,x+dx,y-n(1,h),P[n(7,9)])
+      }
+    }
+    ctx.restore()
+  }
+  bank(false,!side);bank(true,side)
+  if(L.idx===0){
+    for(let [x,y] of [[51,222],[58,224],[553,241],[546,244],[542,246]]){
+      for(let j=0;j<12;j++){
+        const v=n(-3,2)
+        box(x+n(-6,6),y+v,n(1,4),n(1,2),v<-1?'#f1924d':v<1?'#d7562c':'#a3361f')
+      }
+    }
+  }
+}
+function light(x,y,h=0){
+  glow(x,y,15,'#ffd278',.58)
+  box(x-4,y+3,9,1,P[9]);box(x-3,y+4,7,1,P[7])
+  box(x-4,y-2,9,5,'#d55e2a');box(x-3,y-3,7,6,'#ffac49');box(x-2,y-2,5,4,'#ffe088')
+  box(x,y-2,1,3,'#fffbd4');box(x-4,y-4,9,1,P[8]);box(x-3,y-5,7,1,P[7]);box(x,y-6,1,1,P[8])
+  line(x,y+5,x,y+7,P[13])
+  if(h)for(let i=0;i<7;i++)box(x-n(0,3),y+6+i*2,n(2,6),1,i>4?P[15]:'#ffda76')
+}
+function ship(x,y,theme=P){
+  const a=theme,d=a[9],b=a[7],sail='#c64b2d',dark='#8b3424'
+  box(x-28,y-1,59,1,a[14]);box(x+15,y+1,23,1,a[1]);box(x-35,y+2,20,1,a[14])
+  line(x-29,y-9,x-21,y-1,d)
+  line(x+20,y-1,x+30,y-8,d)
+  for(let j=0;j<5;j++)box(x-20-j,y-j,39+j*2,1,j===2?'#855337':d)
+  box(x-26,y-5,53,1,d);box(x-28,y-6,9,1,d);box(x+18,y-6,10,1,d)
+  box(x+24,y-7,5,1,d);box(x+28,y-8,3,1,d)
+  box(x-17,y-9,16,4,b);box(x-15,y-10,11,1,b)
+  box(x-16,y-8,14,3,d);box(x-15,y-8,3,2,a[15]);box(x-10,y-8,3,2,a[4])
+  line(x-21,y-7,x+1,y-35,b);line(x+2,y-35,x+21,y-7,b)
+  line(x,y-5,x+2,y-40,d)
+  box(x+2,y-40,7,2,dark);box(x+8,y-39,4,1,sail)
+  for(let j=0;j<25;j++){
+    let w=R(4+j*.42+sin(j*.14)*6),off=R((24-j)*.07)
+    const xx=x+off-2, yy=y-35+j
+    box(xx-w,yy,w,1,j%5===4?dark:sail)
+    box(xx-w,yy,2,1,j%5===4?dark:'#ee7846')
+    if(j>2&&j%5===4)box(xx-w-1,yy,w+4,1,dark)
+    if(j>=7){
+      let wide=R((j-7)*.62+sin((j-7)*.17)*3)
+      box(xx+4,yy+2,wide,1,j%5===4?'#c07342':'#e68a48')
+      box(xx+4+wide,yy+2,1,1,'#ffbb63')
+    }
+  }
+  box(x-25,y-15,1,10,d);box(x-26,y-15,5,1,d)
+  box(x-23,y-13,3,4,dark);box(x-22,y-13,1,3,'#ffdf82')
+  box(x+1,y-7,5,2,d);box(x+10,y-8,1,3,d)
+}
+function bloom(x,y){
+  for(let j=0;j<6;j++){
+    const a=x+n(-18,17),b=y+n(-1,5)
+    oval(a,b,n(4,8),2,P[8]);box(a-4,b-1,n(3,8),1,P[5])
+  }
+  line(x-2,y+3,x,y-6,P[8])
+  for(let j=0;j<6;j++){
+    let a=x+(j-3)*2
+    line(a,y-5,a+(j-3),y-n(8,12),'#f5ae91')
+    oval(a,y-6-(j%3),2,3,'#d86159')
+    box(a-1,y-8-(j%3),3,2,'#f8a292')
+    box(a,y-9-(j%3),2,2,'#ffe1be')
+  }
+  box(x-1,y-7,3,2,P[15])
+}
+function arch(x,y){
+  for(let i=-39;i<=39;i++){
+    const j=A(i),h=F(26-21*(1-cos(j*.036))),hole=j>=18?0:R(sqrt(324-j*j))
+    box(x+i,y-h,1,h-hole,P[8])
+    box(x+i,y-h,1,2,P[5])
+    if(j<19)box(x+i,y-hole-2,1,2,P[3])
+    if(j%4===0)box(x+i,y-h-4,1,5,P[7])
+    box(x+i,y-h-3,1,1,P[6])
+    if(j%4===0)box(x+i,y-h-5,1,2,P[5])
+    if(j>=20&&j%3)box(x+i,y-4,1,3,P[7])
+  }
+  for(let d of [-1,1]){
+    if(L.idx===3){
+      for(let j=0;j<10;j++){
+        const u=36+j*3
+        stone(x+d*u,y,n(8,15),M(2,R((68-u)*.28)+n(-1,2)),n(6,8))
+      }
+      for(let j=0;j<23;j++){
+        const u=n(42,62),v=R(y-(64-u)*.21)
+        line(x+d*u,v,x+d*(u+n(-3,5)),v-n(2,9),P[n(5,8)])
+      }
+      box(x+(d<0?-68:31),y,38,1,P[7])
+    }
+    for(let j=0;j<3;j++)stone(x+d*(33+j*4),y,11,n(3,8),7)
+    box(x+d*26,y-25,1,11,P[8]);box(x+d*26-2,y-25,5,1,P[9]);box(x+d*26-1,y-24,3,4,L.quietSky?P[6]:P[15])
+  }
+}
+function art(k){
+  const big=k==='v',w=big?400:144,off=w>>1
+  let g=buf(w,H),x=off
+  ctx=g;seed=118030+k.charCodeAt(0)*3+L.idx
+  if(k==='b'){
+    ship(x,224);reflection(g.canvas,225,34,.62)
+  }
+  if(k==='j')Brush.boat(ctx,x,181,18,2,-1,tint(0))
+  if(k==='r'){
+    stone(x,181,51,6,8);stone(x+9,178,19,4,7)
+    Brush.pine(ctx,x-4,176,44,22,1,tint(0))
+  }
+  if(k==='l')light(x,241,1)
+  if(k==='a'){arch(x,183);reflection(g.canvas,183,27,.68)}
+  if(k==='p'||k==='t'){
+    const h=k==='p'?41:61
+    for(let i=0;i<8;i++)stone(x+n(-22,22),181,n(12,24),n(3,9),7)
+    stone(x,177,k==='p'?56:34,7,7)
+    Brush[k==='p'?'pavilion':'pagoda'](ctx,x,171,h,1,1,tint(1))
+    if(k==='t')Brush.pine(ctx,x+23,176,23,7,1,tint(2))
+    reflection(g.canvas,181,33,.54)
+  }
+  if(k==='f')bloom(x,246)
+  if(k==='g'){
+    const c=P===night?P[14]:P[9]
+    bird(x,38,8,c)
+    for(const [u,v,z] of [[-14,-7,5],[13,-6,5],[-26,-12,4],[25,-9,4],[33,-16,3]])bird(x+u,38+v,z,c)
+  }
+  if(k==='c'){
+    // Wind shears the lower layers into threads. Leave a pale backlit rim.
+    const rim=mix(P[1],P[14],.5),lit=mix(P[3],P[1],.44),
+          body=mix(P[4],P[1],.29),shade=mix(P[4],P[5],.18),rain=mix(P[4],P[5],.62)
+    const crests=[[-42,82,13,6],[-31,76,13,12],[-18,70,16,15],
+      [-5,62,15,14],[7,68,18,17],[24,76,15,12],[36,78,10,8],[43,83,13,5]]
+    for(let [u,y,w,h] of crests){
+      oval(x+u,y,w,h,rim)
+      oval(x+u+1,y+1,w,h,lit)
+      oval(x+u+3,y+4,w,h,body)
+    }
+    oval(x,78,26,17,body)
+    for(let [u,y,w,h] of [[-40,85,15,5],[-22,81,16,12],[-9,76,15,10],[7,80,19,15],[26,82,15,9],[41,86,12,4],[0,89,38,8]]){
+      oval(x+u,y,w,h,shade)
+    }
+    for(let [u,y,w,h] of [[-31,88,15,3],[-16,88,16,7],[3,85,18,9],[16,89,17,5],[1,93,23,3]]){
+      oval(x+u,y,w,h,rain)
+    }
+    for(const [u,y,w,c] of [[-62,86,29,body],[-68,89,38,shade],[-45,94,39,shade],
+        [24,89,41,shade],[38,92,17,body],[-18,99,50,body],[-45,81,21,lit],[-54,79,21,rim],
+        [16,72,32,lit],[-11,82,20,shade],[9,93,32,shade],[-40,97,14,lit],[55,86,13,rim]])
+      box(x+u,y,w,1,c)
+  }
+  if(k==='v'){
+    // A deep saddle. The axis is the narrow notch cut between both summits.
+    ctx.translate(-120,0)
+    mountain([129,172,176,155,196,151,221,131,234,134,253,105,266,92,277,100,286,118,293,118,305,143,316,152,320,159,330,142,341,135,349,113,358,108,363,86,372,83,383,104,395,112,411,139,432,145,453,160,504,172],172,6,1.1,{trees:.16,tall:8,fog:.72,start:99})
+    ctx.setTransform(1,0,0,1,0,0)
+    reflection(g.canvas,172,41,.29)
+  }
+  sprites[k]={img:g.canvas,off}
+}
+function disk(x,y,isSun,trans){
+  const r=isSun?21:19
+  glow(x,y,r*2.9,isSun?'#ffd598':'#fffddd',.34*trans)
+  const c=isSun?'#ea5a36':'#fff6ce'
+  for(let j=-r;j<=r;j++){
+    const w=F(sqrt((r+.38)**2-j*j))
+    box(x-w,y+j,w*2+1,1,isSun?(j<-9?'#e85734':j<4?'#eb5e38':j<13?'#ef6940':'#f17a46'):c)
+  }
+  if(!isSun&&P!==night){
+    for(let j=0;j<135;j++)box(x+R(r*cos(j*.047)),y+R(r*sin(j*.047)),1,1,'#ebcb8b')
+  }
+  if(isSun){
+    box(x-29,y+7,19,1,'#f9c08d');box(x-24,y+8,10,1,'#f9b984')
+    box(x+7,y+12,18,1,'#f99b66');box(x-8,y+16,37,1,'#f5ae73')
+  }else{
+    ctx.globalAlpha=.24;oval(x-7,y+6,6,4,'#e6c483');oval(x-12,y+2,2,3,'#e6c483');oval(x+3,y-9,4,3,'#e6c483');ctx.globalAlpha=1
+  }
+}
+function sunpath(x,isSun,t,trans,win){
+  ctx.save()
+  const c=isSun?'#ffd987':'#fffacf',b=isSun?'#ed8750':'#ffd978'
+  ctx.globalAlpha=trans
+  glow(x,205,56,c,.24)
+  seed=318173
+  for(let i=0;i<176;i++){
+    const j=n(1,92),y=173+j,r=rand()
+    const u=R((rand()+rand()-1)*(8+j*.24)),w=n(1,7)+(j>30?3:0)
+    let spark=.7+.28*sin(t*2.4+r*13)
+    ctx.globalAlpha=trans*(1-j*.006)*spark
+    box(x+u+sin(t*1.25+i*.47)*1.7-w/2,y,w,1, i%3===0?P[14]:i%3===1?c:b)
+  }
+  if(win)glow(x,189,46,c,.28)
+  ctx.restore()
+}
+function prepare(level){
+  // A poem spanning several scenes keeps its shore and mountain contours.
+  const base=level.idx>=6&&level.idx<=8?6:level.idx>=15&&level.idx<=17?15:level.idx
+  L=base===level.idx?level:{...level,idx:base};P=themes[L.chapter]
+  sky=buf();far=buf();front=buf();water=buf();sprites={}
+  seed=(106983+L.idx*34113)
+  drawSky();drawRange();lake();shores()
+  for(let k of new Set([...L.keys,...(L.mirror?L.start.bank:'')]))if(k!=='s'&&k!=='m')art(k)
+  // Keep inactive layers flattened, leaving the sky clear for changing light.
+  land=buf();land.drawImage(far.canvas,0,0);land.drawImage(water.canvas,0,0)
+}
+const at=(pos)=>R(mid+pos*space)
+function draw(c,Q,t=0,won=false,active='',hover=''){
+  ctx=c;ctx.drawImage(sky.canvas,0,0)
+  const places=k=>L.units[k]?L.units[k].map(a=>at(Q[k]+a)):[]
+  const stars=[]
+  for(let k of ['m','s'])for(let x of places(k)){
+    let v=N(1,...places('c').map(u=>A(u-x)/space))
+    if(!L.moonY)disk(x,74,k==='s',v)
+    stars.push([x,k==='s',v])
+  }
+  ctx.drawImage(land.canvas,0,0)
+  if(L.moonY)for(let a of stars)disk(a[0],L.moonY,false,1)
+  for(let a of stars)sunpath(a[0],a[1],t,a[2],won)
+  seed=1746567
+  for(let i=0;i<94;i++){
+    const u=n(0,W),v=n(178,H),f=sin(t*1.75+u)
+    ctx.globalAlpha=.23+f*.21
+    box(u+2*cos(t*.8+i),v,n(2,8),1,P[14])
+  }
+  ctx.globalAlpha=1
+  for(let k of ['v','g','c','a','t','p','b'])for(let x of places(k)){
+    const {off,img}=sprites[k]
+    const y=(k==='b'||k==='l')?R(.68*sin(t*1.53+x*.036)):k==='g'?R(sin(t*2.5)):0
+    if(active===k){ctx.save();ctx.filter='brightness(1.1)'}
+    ctx.drawImage(img,x-off,y)
+    if(active===k)ctx.restore()
+  }
+  ctx.drawImage(front.canvas,0,0)
+  for(let k of ['l','f'])for(let x of places(k)){
+    const {off,img}=sprites[k];ctx.drawImage(img,x-off,k==='l'?R(.68*sin(t*1.53+x*.036)):0)
+  }
+  if(L.draw){ctx.save();L.draw(ctx,Q,t,won,won?'':hover);ctx=c;ctx.restore()}
+  if(active==='s'||active==='m')for(const x of places(active))glow(x,74,30,'#ffdf87',.25)
+  if(P===snow||P===fall||P===night||won){
+    seed=73175
+    let snowing=P===snow
+    for(let i=0;i<(snowing?127:36);i++){
+      const a=n(0,700),b=n(0,285),r=rand()
+      let x=(a+sin(t*.46+i)*8)%W,y=P===night?b%100:(b+t*(6+r*12))%285
+      ctx.globalAlpha=.4+.32*sin(t*1.8+a)
+      if(P===fall)x=(x+t*5)%W
+      box(x,y,P===fall?2:1,1,P===fall?P[12]:P[14])
+    }
+    ctx.globalAlpha=1
+  }
+}
+const targets={b:[210,32,23],s:[74,22,22],m:[74,21,21],c:[74,37,22],a:[172,37,18],t:[148,23,33],p:[155,32,26],g:[31,31,16],l:[241,14,15],f:[242,20,12],v:[129,67,33]}
+function pick(Q,x,y){
+  for(let k of ['l','f','b','g','c','m','s','a','t','p','v']){
+    if(!L.steps[k]||(L.canMove&&!L.canMove(Q,k)))continue
+    const [cy,rx,ry]=targets[k]
+    for(let a of L.units[k])if(A(at(Q[k]+a)-x)<rx+6&&A(cy-y)<ry+4)return k
+  }
+  return ''
+}
+function icon(canvas,k){
+  // Miniatures use a light paper palette independently of the scene.
+  const old=P,c=canvas.getContext('2d'); P=day;ctx=c
+  seed=73653;c.clearRect(0,0,48,40)
+  switch(k){
+    case 'b':
+      c.save();c.translate(0,4);c.scale(.78,.78);ship(30,41,day);c.restore();break
+    case 'a':c.save();c.translate(0,2);c.scale(.56,.65);arch(43,45);c.restore();break
+    case 's':oval(24,19,14,14,'#e5633e');box(4,23,14,1,'#efd4ac');box(23,27,21,1,'#edd8b5');break
+    case 'm':oval(24,20,15,15,P[7]);oval(24,19,14,14,'#ffda8c');oval(20,23,4,3,'#f5bd78');break
+    case 'g':c.save();c.scale(2,2);bird(13,15,7,P[8]);bird(5,8,4,P[7]);bird(18,7,3,P[8]);c.restore();break
+    case 'p':Brush.pavilion(c,24,36,28,1,1);break
+    case 't':Brush.pagoda(c,24,38,37,1,1);break
+    case 'l':c.save();c.scale(2,2);light(12,10);c.restore();break
+    case 'f':bloom(24,26);break
+    case 'c':oval(23,18,11,10,P[5]);oval(12,22,10,6,P[5]);oval(34,21,11,8,P[5]);box(6,25,37,4,P[5]);box(12,31,28,1,P[4]);box(4,23,29,1,P[4]);break
+    case 'v':
+      for(let i=-21;i<22;i++){let h=R(2+M(0,19-A(i+9)*1.5,25-A(i-9)*1.75)+rand()*2);box(24+i,33-h,1,h,i<-9||i>=-1&&i<10?P[5]:P[7])}
+  }
+  P=old
+}
+
+// Render a dry reference and a reflected, rippled wash from the very same sprig.
+function motif(c,k,x,y,wet,t,alpha=1){
+  const {img,off}=sprites[k],base=k==='b'?225:k==='a'?183:181
+  const high=k==='r'?50:k==='t'?76:k==='a'?38:k==='j'?21:46
+  y=R(y)
+  if(!wet){c.drawImage(img,0,base-high,img.width,high, x-off,y-high,img.width,high);return}
+  c.save()
+  const h=R(high*.85)
+  for(let j=0;j<h;j++){
+    const v=j/h,D=R((1+v*2.4)*sin(j*1.43+t*1.1+x)+sin(j*2.7+t)*.8)
+    c.globalAlpha=alpha*(.89-v*.38)*(j%5===1?.36:1)
+    c.drawImage(img,0,base-1-F(v*high),img.width,1,x-off+D,y+j+1,img.width,1)
+  }
+  if(k==='a'||k==='j'){
+    c.globalAlpha=.4*alpha
+    for(let j=0;j<5;j++){
+      c.fillStyle=P[14]
+      c.fillRect(x+R(sin(j*4+t)*11)-12,y+h+j*2,9+j*3,1)
+    }
+  }
+  c.restore()
+}
+function flower(c,x,y){ctx=c;seed=71+x;bloom(x,y)}
+window.Paint={draw,prepare,pick,icon,space,targets,at,motif,flower}
+})()
+
+;
+window.Inscriptions=[
+ {
+  "a": "两岸青山相对出",
+  "b": "孤帆一片日边来",
+  "author": "李白",
+  "title": "望天门山",
+  "url": "https://www.gushiwen.cn/mingju/juv.aspx?id=a21ac17fad86",
+  "eye": "孤帆日边"
+ },
+ {
+  "a": "雁引愁心去",
+  "b": "山衔好月来",
+  "author": "李白",
+  "title": "与夏十二登岳阳楼",
+  "url": "https://www.gushiwen.cn/mingju/juv_09eccad04ad9.aspx",
+  "eye": "雁引山衔"
+ },
+ {
+  "a": "数行天外过",
+  "b": "一片水中飞",
+  "author": "顾逢",
+  "title": "雁影",
+  "url": "https://www.guwendao.net/shiwenv_3d7d43e901e8.aspx",
+  "eye": "数行水中"
+ },
+ {
+  "a": "两水夹明镜",
+  "b": "双桥落彩虹",
+  "author": "李白",
+  "title": "秋登宣城谢脁北楼",
+  "url": "https://www.gushiwen.cn/mingju/juv_93b6947e817b.aspx",
+  "eye": "明镜双桥"
+ },
+ {
+  "a": "绿树阴浓夏日长",
+  "b": "楼台倒影入池塘",
+  "author": "高骈",
+  "title": "山亭夏日",
+  "url": "https://www.gushiwen.cn/mingju/juv_f598b0ea61c4.aspx",
+  "eye": "楼台倒影"
+ },
+ {
+  "a": "溪云初起日沉阁",
+  "b": "山雨欲来风满楼",
+  "author": "许浑",
+  "title": "咸阳城东楼",
+  "url": "https://www.gushici.net/ju/08/734.html",
+  "eye": "溪云日沉阁"
+ },
+ {
+  "a": "月黑见渔灯",
+  "b": "孤光一点萤",
+  "author": "查慎行",
+  "title": "舟夜书所见",
+  "url": "https://www.guwendao.net/shiwenv_d88e3533fc4a.aspx",
+  "eye": "月黑孤光"
+ },
+ {
+  "a": "微微风簇浪",
+  "b": "散作满河星",
+  "author": "查慎行",
+  "title": "舟夜书所见",
+  "url": "https://www.guwendao.net/shiwenv_d88e3533fc4a.aspx",
+  "eye": "簇浪满河"
+ },
+ {
+  "a": "一灯何似千灯",
+  "b": "千灯争如一月",
+  "author": "姜特立",
+  "title": "元宵小饮游人填塞殊可厌",
+  "url": "https://www.gushiwenku.cn/shiwen/57c37bf/",
+  "eye": "千灯一月"
+ },
+ {
+  "a": "天上之月海底明",
+  "b": "上下两月齐晶莹",
+  "author": "丘逢甲",
+  "title": "七洲洋看月放歌",
+  "url": "https://www.sou-yun.cn/Query.aspx?id=344776&type=poem",
+  "eye": "上下齐"
+ },
+ {
+  "a": "东船西舫悄无言",
+  "b": "唯见江心秋月白",
+  "author": "白居易",
+  "title": "琵琶行",
+  "url": "https://www.gushiwen.cn/mingju/juv_ca4f546b93ee.aspx",
+  "eye": "东西江心"
+ },
+ {
+  "a": "掬水月在手",
+  "b": "弄花香满衣",
+  "author": "于良史",
+  "title": "春山夜月",
+  "url": "https://m.gushiwen.cn/mingju/juv_65706b975eb1.aspx",
+  "eye": "掬水弄花"
+ },
+ {
+  "a": "船入荷花内",
+  "b": "船冲荷叶开",
+  "author": "陈献章",
+  "title": "题茂叔莲",
+  "url": "https://zh.wikisource.org/zh-hans/%E5%BB%A3%E7%BE%A3%E8%8A%B3%E8%AD%9C/%E5%8D%B7031",
+  "eye": "船入荷叶开"
+ },
+ {
+  "a": "蟾明桂树间",
+  "b": "鱼跃莲叶底",
+  "author": "胡宿",
+  "title": "池台",
+  "url": "https://sou-yun.cn/Query.aspx?id=182324&type=poem1",
+  "eye": "鱼跃莲叶底"
+ },
+ {
+  "a": "鱼戏新荷动",
+  "b": "鸟散余花落",
+  "author": "谢朓",
+  "title": "游东田",
+  "url": "https://www.gushiwen.cn/mingju/juv_ab9223ff2461.aspx",
+  "eye": "荷动鸟散"
+ },
+ {
+  "a": "红白莲花共一塘",
+  "b": "两般颜色一般香",
+  "author": "朱熹",
+  "title": "咏红白莲",
+  "url": "https://sou-yun.cn/Query.aspx?id=545703&type=poem1",
+  "eye": "红白共"
+ },
+ {
+  "a": "水中细数千红紫",
+  "b": "点对山花一一同",
+  "author": "杨万里",
+  "title": "水中山花影",
+  "url": "https://www.gushiju.net/ju/1403030",
+  "eye": "水中一一同"
+ },
+ {
+  "a": "沙上并禽池上暝",
+  "b": "云破月来花弄影",
+  "author": "张先",
+  "title": "天仙子·水调数声持酒听",
+  "url": "https://www.gushiwen.cn/mingju/juv_6a290b47d2dd.aspx",
+  "eye": "云破花弄影"
+ },
+ {
+  "a": "雁字回时",
+  "b": "月满西楼",
+  "author": "李清照",
+  "title": "一剪梅·红藕香残玉簟秋",
+  "url": "https://www.guwendao.net/mingju_916.aspx",
+  "eye": "雁字回西楼"
+ },
+ {
+  "a": "虹桥影倒中边月",
+  "b": "蟾镜光浮上下磨",
+  "author": "翁定",
+  "title": "垂虹桥",
+  "url": "https://www.sou-yun.cn/Query.aspx?id=554268&type=poem1",
+  "eye": "虹桥上下"
+ },
+ {
+  "a": "微风不起浪",
+  "b": "明月自随船",
+  "author": "范仲淹",
+  "title": "舟中",
+  "url": "https://www.gushiwen.cn/mingju/juv_b54d8211fd21.aspx",
+  "eye": "月随船"
+ },
+ {
+  "a": "一灯一灯",
+  "b": "灯灯不绝",
+  "author": "释普济",
+  "title": "偈颂六十五首·其四十四",
+  "url": "https://www.sou-yun.cn/Query.aspx?id=239436&type=poem1",
+  "eye": "一灯不绝"
+ },
+ {
+  "a": "岸火孤舟宿",
+  "b": "渔家夕鸟还",
+  "author": "王维",
+  "title": "登河北城楼作",
+  "url": "https://www.gushiwen.cn/mingju/juv_1e64e550ba4e.aspx",
+  "eye": "岸火鸟还"
+ },
+ {
+  "a": "风鸣两岸叶",
+  "b": "月照一孤舟",
+  "author": "孟浩然",
+  "title": "宿桐庐江寄广陵旧游",
+  "url": "https://www.gushiwen.cn/mingju/juv_b9217649bdec.aspx",
+  "eye": "两岸月照"
+ }
+];
+;
+// 借景 · 雁声、镜水、载月与山雨。
+(() => {
+'use strict'
+const puzzles=window.InkPuzzles={}
+const {round:R,floor:F,sin,cos,sqrt,abs:A,PI}=Math, X=p=>R(320+p*45)
+const dark='#152f34',ink='#24464a',red='#ba482a',gold='#ffb247',milk='#fff2c8'
+let g
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(R(x),R(y),R(w),R(h))}
+function dot(x,y,c){rect(x,y,1,1,c)}
+function line(x,y,u,v,c,w=1,space=1){
+  const h=Math.max(A(x-u),A(y-v),1)
+  for(let i=0;i<=h;i+=space)rect(x+(u-x)*i/h,y+(v-y)*i/h,w,w,c)
+}
+function ellipse(x,y,a,b,c,edge=false){
+  if(edge){
+    const n=R(Math.max(a,b)*7)
+    for(let i=0;i<n;i++){let th=2*PI*i/n;dot(x+a*cos(th),y+b*sin(th),c)}
+    return
+  }
+  for(let j=-b;j<=b;j++){
+    const p=F(a*sqrt(1-(j/(b+.32))**2))
+    rect(x-p,y+j,2*p+1,1,c)
+  }
+}
+function glow(x,y,r,c,alpha){
+  const grd=g.createRadialGradient(x,y,0,x,y,r)
+  grd.addColorStop(0,c);grd.addColorStop(1,c+'00')
+  g.save();g.globalAlpha*=alpha;rect(x-r,y-r,r*2,r*2,grd);g.restore()
+}
+const submit=(i,config)=>puzzles[i]=config
+function goldRipple(x,y,t,c=gold){
+  g.save();glow(x,y,16,c,.29)
+  for(let j=0;j<9;j++){
+    g.globalAlpha=.81-j*.062
+    rect(x-3+R(2*sin(j*3.4+t*1.7)+1.6*sin(j*2.2-t)),y-7+2*j,4+j%4,1,j%3?c:milk)
+  }
+  g.restore()
+}
+function diskInWater(x,y,t,full){
+  g.save()
+  glow(x,y,36,'#fffac9',full?.56:.22)
+  for(let j=-13;j<=13;j++){
+    const w=R(16*sqrt(1-(j/13.4)**2))
+    g.globalAlpha=(full?.91:.68)*(j%4===1?.45:1)
+    rect(x-w+sin(j*2+t)*2+(j%3===0?2:0),y+j,w*2+1,1,j>5?'#f6d689':'#fff4bf')
+  }
+  g.restore()
+}
+function flock(k,x,y,t,wet,col=ink){
+  g.save()
+  if(wet){g.globalAlpha=.77;g.translate(0,2*y);g.scale(1,-1)}
+  const count=Number(k)
+  for(let i=0;i<count;i++){
+    const u=(i%2===0?-1:1)*R(i*.5),off=R(A(u)*8)
+    const xx=x+u*17,yy=y-off+R(sin(i+t*1.9))
+    const size=i===0?9:6
+    for(let j=0;j<=size;j++){
+      const a=R(size*(.47*sqrt(j/size)+.24*j/size))
+      rect(xx-j,yy-a,2,j<size/2?2:1,col);rect(xx+j,yy-a,2,j<size/2?2:1,col)
+    }
+    rect(xx-1,yy,3,3,col)
+    if(wet){g.globalAlpha=.54;rect(xx-8+sin(t+i)*3,yy-3,11,1,'#fff5d8');g.globalAlpha=.77}
+  }
+  g.restore()
+}
+function rain(q,t){
+  const f=1-Math.min(1,A(q.c-q.s))
+  if(!f)return
+  g.save();g.globalAlpha=.19*f;rect(0,0,640,268,'#17374a');g.globalAlpha=.38*f
+  for(let i=0;i<94;i++){
+    const v=(i*89.13+t*(42+7*(i%5)))%183,x=(i*273.51)%535+93-v*.16,y=83+v
+    if(y<173&&A(x-X(q.c))>y-29)continue
+    line(x,y,x-1,y+3+i%4,milk)
+  }
+  g.restore()
+}
+submit(1,{
+  name:'日边来',objects:{s:1,b:-2},steps:{b:{}},solved:q=>q.s===q.b,
+  whisper:'“日边”也在水上。看那条随落日铺开的金路。',idea:'向右拖动红帆，停在落日照亮的水道上。画下的箭头也能移船。',
+  checks:[['孤帆入日影',q=>q.b===q.s]],handoff:'孤帆泊在一线金光里，入夜换了月色。'
+})
+const pass=q=>q.g===q.v&&q.v===q.m
+submit(2,{
+  name:'山衔月',objects:{g:-3,m:0,v:-2,b:1},steps:{g:{m:1},v:{m:-1}},moonY:112,
+  whisper:'“引”字落在雁上。试试让它们领月走一小段，再看山口。',idea:'让雁、月、山口排在同一条竖线上。雁带月同行，山动时月亮反向走。船停在上一景的水路上，不必移动。',
+  solved:pass,checks:[['雁引月行',q=>q.g===q.m],['山口衔月',q=>q.m===q.v]],
+  handoff:'山口衔住明月，雁阵也落进了水里。'
+})
+const flip=(s,i,j,span=true)=>{
+  let a=[...s],lo=Math.min(i,j),hi=Math.max(i,j)
+  if(span)a.splice(lo,hi-lo+1,...a.slice(lo,hi+1).reverse())
+  else [a[i],a[j]]=[a[j],a[i]]
+  return a.join('')
+}
+const drift=(s,d)=>d>0?s.slice(-1)+s.slice(0,-1):s.slice(1)+s[0]
+const same=q=>q.water===q.bank
+const label={p:'亭',t:'塔',b:'红帆',a:'桥',r:'松',j:'篷舟',o:'月亮',1:'孤雁',3:'三雁',5:'五雁'}
+function mirror(i,name,bank,water,sites,objects,extra){
+  const n=bank.length,geese=i===3,span=i>4
+  const x=k=>X(sites[k][0]),y=k=>sites[k][1]
+  const above=i===11||i===20
+  function actions(q){
+    const a=[]
+    for(let j=0;j<n;j++){
+      const thing=q.bank[j],w=geese?54:40
+      a.push({id:'wash'+j,x:x(j),y:y(j)+(geese?0:22),rx:w,ry:geese?25:25,box:true,label:'点从左数第'+'一二三四五'[j]+'处水影'})
+      if(above)a.push({id:'real'+j,x:x(j),y:y(j)-22,rx:w,ry:20,box:true,label:'点岸上从左数第'+'一二三四五'[j]+'景（'+label[thing]+'）'})
+    }
+    return a
+  }
+  function apply(q,id){
+    const j=Number(id.slice(4))
+    if(id.startsWith('real')){
+      const u=j===n-1?j-1:j
+      return {...q,pick:-1,bank:flip(q.bank,u,u+1),water:flip(q.water,n-2-u,n-1-u)}
+    }
+    if(q.pick<0)return {...q,pick:j}
+    return {...q,pick:-1,water:flip(q.water,q.pick,j,span)}
+  }
+  let prev=null,when=0,last=null
+  function draw(ctx,q,t,won,h){
+    g=ctx
+    if(!t||!last||q.water!==last.water||q.bank!==last.bank){
+      prev=t&&last?last:null;last=q;when=t
+    }
+    const phase=t?Math.min(1,Math.max(0,(t-when)*3.2)):1
+    if(i===6)rain(q,t)
+    if(i===4){
+      g.save()
+      flock('3',188,44,t,false);flock('1',278,29,t,false);flock('5',456,51,t,false)
+      g.restore()
+    }
+    for(let j=0;j<n;j++){
+      const u=x(j),v=y(j),sel=q.pick===j,hot=h==='wash'+j||h==='real'+j
+      const k=q.bank[j],o=q.water[j],ok=k===o
+      const bob=['b','j'].includes(k)?R(sin(t*1.5+j)*.6):0
+      if(geese)flock(k,u,[39,61,40][j],t,false)
+      else if(k!=='o')Paint.motif(ctx,k,u,v+bob,false,t,1)
+      const wet=(r,a)=>{
+        g.save()
+        if(geese)flock(r,u,v,t,true)
+        else if(r==='o')diskInWater(u,v+22,t,ok)
+        else Paint.motif(ctx,r,u,v,true,t,a)
+        g.restore()
+      }
+      const changed=prev&&phase<1&&prev.water[j]!==o&&!geese
+      if(changed&&prev.water[j]!=='o')wet(prev.water[j],1-phase)
+      wet(o,changed?phase:1)
+      if(k==='a'&&(i===4||i===11||i===20)){
+        const on=ok&&(i===4||X(q.m)===u)
+        if(on){glow(u,v-13,22,'#ffc247',.73);goldRipple(u,v+10,t)}
+        rect(u-3,v-18,7,8,dark);rect(u-4,v-16,9,5,red)
+        rect(u-2,v-17,5,6,on?'#ffb240':'#b34c30')
+        rect(u,v-16,1,4,on?milk:'#da9361');rect(u,v-10,1,4,red)
+      }
+      if(i===6&&k==='p'&&q.s===-1&&q.c===-1){glow(u,154,23,'#ffbb61',.7);if(ok)goldRipple(u,196,t)}
+      if(sel||hot||changed){
+        for(let z=0;z<4;z++)rect(u-23+R(sin(z+t)*9),v+(geese?19:7)+4*z,11+z*5,1,sel?'#ffb450':'#fff7da')
+        if(sel)glow(u,v+(geese?10:21),26,'#ffd782',.33)
+      }
+      if(ok&&(hot||won))glow(u,v,24,'#ffe3a1',.2)
+    }
+  }
+  // A real object swap determines a matching disturbance across the lake.
+  // Settle the skyline first, then settle reflections. The hint planner only
+  // needs to explore at most 5! shoreline permutations for these two scenes.
+  function plan(q,l){
+    let p=q
+    const path=[]
+    const use=o=>{
+      const {next,...a}=o
+      path.push(a);p=next
+    }
+    const opts=()=>Journey.choices(l,p)
+    const click=id=>use(opts().find(o=>o.id===id))
+    if(i===20)while(p.m!==0)use(opts().find(o=>o.k==='m'&&o.d===-Math.sign(p.m)))
+    const ok=i===20?gate:eastWest
+    if(!ok(p)){
+      const queue=[{q:p,r:[]}],seen=new Set([p.bank])
+      for(const e of queue){
+        if(ok(e.q)){for(const id of e.r)click(id);break}
+        for(let j=0;j<n-1;j++){
+          const id='real'+j,v=apply(e.q,id)
+          if(seen.has(v.bank))continue
+          seen.add(v.bank);queue.push({q:v,r:[...e.r,id]})
+        }
+      }
+    }
+    if(p.pick>=0){
+      const k=p.pick
+      let best=k,score=-1
+      const first=[...p.bank].findIndex((x,j)=>x!==p.water[j])
+      for(let j=0;j<n;j++){
+        const v=apply(p,'wash'+j),matches=[...v.bank].filter((x,i)=>x===v.water[i]).length
+        if(k===first){best=p.water.indexOf(p.bank[k]);break}
+        if(matches>score){score=matches;best=j}
+      }
+      click('wash'+best)
+    }
+    for(let j=0;j<n-1&&!same(p);j++)if(p.bank[j]!==p.water[j]){
+      const u=p.water.indexOf(p.bank[j])
+      click('wash'+j);click('wash'+u)
+    }
+    return path
+  }
+  submit(i,{name,objects,...(above?{plan}:{}),start:{water,bank,pick:-1},mirror:true,pair:true,actions,apply,draw,quietSky:geese||i===4||i===6,solved:same,checks:[['水影与实景一一相合',same]],...extra})
+}
+mirror(3,'雁影','315','531',[[-3,208],[0,233],[3,207]],{m:1},{
+  whisper:'“水中飞”的也该是天上那几行。找一找，孤雁脚下是谁的影子？',
+  idea:'依次点两处水里的雁影，或把一处拖向另一处，它们会交换。让每群雁与正下方的影子数量相同。',
+  handoff:'雁影归位，水面澄明如镜。'
+})
+mirror(4,'双桥','paba','apab',[[-4,183],[-2,183],[0,222],[2,183]],{s:-1},{
+  whisper:'“明镜”照得见桥的另一半。上一景寻雁影，这次看看两个桥洞缺了什么。',
+  idea:'照刚才的方法交换水影，让两座桥各自合成一个圆。桥下的灯会亮。亭与船也要照出自己的模样。',
+  checks:[['两座拱桥各自成圆',q=>q.water[1]==='a'&&q.water[3]==='a'],['水面如镜',same]],
+  handoff:'桥影成双，长波把远处的楼台也卷进来。'
+})
+mirror(5,'入池塘','rpbat','btrap',[[-4,187],[-2,181],[0,218],[2,185],[4,181]],{s:-1},{
+  whisper:'“楼台倒影”跑远了。长波一翻，两端之间的景物也一同翻过去。',
+  idea:'依次点两处倒影，这次它们之间的整段倒影都会左右反转。点相邻两处仍是互换。让每一处倒影归位。',
+  handoff:'池水照见楼阁，西天的云低了下来。'
+})
+const covers=q=>q.c===q.s&&q.s===-1
+mirror(6,'日沉阁','rpat','rpat',[[-3,189],[-1,181],[1,186],[3,180]],{s:2,c:1},{
+  steps:{s:{},c:{}},afterMove:(p,q,k)=>k==='c'?{...q,pick:-1,water:drift(p.water,q.c-p.c)}:q,
+  solved:q=>same(q)&&covers(q),checks:[['云掩落日，日沉亭阁',covers],['雨中水影复原',same]],
+  whisper:'“日沉阁”，先看亭顶那一线天空。雨来之前，风吹云，也吹水。',
+  idea:'把云和落日都移到亭子正上方。云每动一格，水影也顺风轮转一格。交换两端，整段翻回，让四处水影归位。',
+  handoff:'雨暗江天，亭前只辨得船上的灯火。'
+})
+mirror(10,'上下月','rtoap','parto',[[-4,191],[-2,181],[0,190],[2,187],[4,182]],{m:0},{
+  whisper:'“上下两月”里，有一轮不在天上。把它放回月光流下来的地方。',
+  idea:'把水中月影送到天空明月的正下方，其他景物也要相合。点两处水影，会把中间整段一起翻转。',
+  checks:[['上下两月相对',q=>q.water[2]==='o'],['其余各影归位',same]],
+  handoff:'两月照在江心，两艘船从两岸驶来。'
+})
+const eastWest=q=>q.bank[2]==='a'&&A(q.bank.indexOf('b')-2)===2&&A(q.bank.indexOf('j')-2)===2
+mirror(11,'东船西舫','pbjta','pbjta',[[-4,199],[-2,202],[0,196],[2,202],[4,199]],{m:0},{
+  solved:q=>same(q)&&eastWest(q),checks:[['两船分泊最东与最西',eastWest],['江心月明，水影相合',same]],
+  whisper:'两船分泊东西，江心的月要从桥洞穿过。水面上的景能不能换？',
+  idea:'点水上的一景，它会与右邻互换，最右一景与左邻换。对岸的倒影也会换位。让两艘船分居最外两端，月光穿过正中的桥，再翻转水影归位。',
+  handoff:'两船靠岸，桥下的月色伸手可掬。'
+})
+const gate=q=>q.bank[2]==='a'&&q.m===0
+mirror(20,'桥中月','tpjra','jrtap',[[-4,184],[-2,187],[0,192],[2,191],[4,182]],{m:-2},{
+  steps:{m:{}},afterMove:(p,q)=>({...q,pick:-1,water:drift(p.water,p.m-q.m)}),
+  solved:q=>same(q)&&gate(q),checks:[['拱桥居中，月在桥心',gate],['水上水下重合',same]],
+  whisper:'“虹桥影倒”时，桥与影是一轮圆月。把这轮月放在江心，再看天上的月。',
+  idea:'点岸上景物与相邻景物互换，桥要在正中。移动月亮到江心，水影会反向轮转。再点两处水影，整段反转，直到都对齐。',
+  handoff:'桥洞盛着一轮月，红帆自远处来。'
+})
+// 光落在帆上，便可随船送出。引月、点灯、归舟都借同一条水路。
+function leaf(x,y,on,t){
+  if(on){Paint.flower(g,x,y);glow(x,y-8,20,'#ffdeb5',.39);return}
+  ellipse(x-5,y+1,11,3,ink);ellipse(x+8,y+2,6,2,'#375850')
+  rect(x-12,y-1,10,1,'#83a17f');rect(x,y-8,1,9,dark)
+  ellipse(x,y-8,4,5,'#ae4650');ellipse(x-1,y-10,3,5,'#ec9685')
+  rect(x-1,y-15,2,4,'#ffe5bb');rect(x-7,y+6,12,1,'#dcd9ae')
+}
+function torch(x,y,on,t){
+  const c=on?gold:'#547684'
+  rect(x-7,y+5,15,2,dark);rect(x-5,y+7,11,1,ink)
+  rect(x-4,y-6,9,11,dark);rect(x-5,y-4,11,7,on?red:ink)
+  rect(x-3,y-5,7,9,c);rect(x-4,y-7,9,1,dark)
+  rect(x-1,y-4,2,6,on?milk:'#97b1b5')
+  if(on){glow(x,y,22,gold,.52);goldRipple(x,y+15,t)}
+}
+function bankSprig(x,d,on,t){
+  // A low branch reaching out from either snowy bank.
+  const c=on?'#db5033':'#834844'
+  const path=[[0,244],[15,246],[32,243],[52,247],[68,257],[84,263]]
+  for(let j=1;j<path.length;j++){
+    const [a,b]=path[j-1],[u,v]=path[j]
+    line(x+d*a,b,x+d*u,v,dark,j<3?2:4);line(x+d*a,b-1,x+d*u,v-1,'#e5eae8')
+    const h=x+d*a,w=b-4-(j%3)*4
+    line(h,b,h+d*6,w,ink)
+    if(on){ellipse(h+d*6,w,5,3,c);rect(h+d*6-1,w-4,4,8,c);rect(h+d*6-1,w-1,2,2,'#ffe49c')}
+    else{rect(h+d*6-2,w-1,4,3,c);rect(h+d*6-1,w-2,3,1,milk)}
+  }
+  if(on)glow(x,240,29,'#ffca70',.43)
+  for(let j=0;j<6;j++){
+    const a=(j*.37+t*.19)%1
+    rect(x+d*(a*66-14),227-j*2+sin(t*2+j)*4,2,1,on?'#de6d32':'#d4ebee')
+  }
+}
+function ferry(num){
+  const fin=num===24,bridge=num===21
+  const places=num===12?[-2,2]:[-3,3]
+  const lit=(q,i)=>!!(q.buds&(1<<i)),all=q=>q.buds===3
+  const solved=q=>all(q)&&(!fin||pass(q)&&q.b===q.m)
+  const ready=q=>q.b===q.m&&!all(q)&&(!bridge||q.a===q.m)
+  const actions=q=>{
+    const options=[]
+    if(ready(q)&&!q.dew){
+      options.push({id:'take',label:'点水中月影',x:X(q.m),y:238,r:17})
+      options.push({id:'moon',label:'点月亮',x:X(q.m),y:74,r:22})
+      options.push({id:'shine',label:'点月下船帆',x:X(q.b),y:205,r:19})
+    }
+    if(q.dew){
+      const i=places.findIndex((x,i)=>x===q.b&&!lit(q,i))
+      if(i>=0)options.push({id:'give',label:fin?'点岸边的梅枝':bridge?'点船下的河灯':'点船下的花苞',x:X(q.b),y:240,rx:fin?29:19,ry:19})
+    }
+    return options
+  }
+  const apply=(p,id)=>{
+    if(id!=='give')return {...p,dew:1}
+    const q={...p,buds:p.buds|1<<places.indexOf(p.b),dew:0}
+    if(fin)q.m=0-p.b
+    return q
+  }
+  const steps=fin?{b:{},g:{},v:{}}:bridge?{b:{},a:{}}:{b:{}}
+  const near=(x)=>Math.min(4,Math.max(-4,x))
+  function afterMove(p,q,k){
+    if(bridge&&p.dew)q.m=q.b
+    if(fin&&all(p)){
+      if(k==='b')q.m=near(p.m+p.b-q.b)
+      if(k==='g')q.b=near(p.b+q.g-p.g)
+      if(k==='v')q.g=near(p.g+q.v-p.v)
+    }
+    return q
+  }
+  const canMove=(q,k)=>!fin||k==='b'||all(q)
+  function draw(ctx,q,t,won,h){
+    g=ctx
+    const x=X(q.b),on=ready(q),carry=q.dew
+    const reflected=!all(q)&&!carry&&(!bridge||q.a===q.m)
+    if(reflected)diskInWater(X(q.m),241,t,on)
+    if(!won&&(carry||on)){
+      glow(x-9,201,carry?32:16,carry?milk:'#ffe18a',carry?.58:.28+.12*sin(4*t))
+      if(carry){
+        for(let j=0;j<22;j++){
+          if(j%5===4)continue
+          let w=R(4+j*.42+sin(j*.14)*6),dx=x+R((24-j)*.07)-2
+          rect(dx-w,189+j,w,1,j<9?'#fff8d8':'#ffdd91')
+        }
+      }
+      for(let j=0;j<12;j++){
+        const u=(t*.45+j*.267)%1
+        g.save();g.globalAlpha=sin(PI*u)
+        rect(x+sin(t*1.2+j*1.7)*12-5,239-u*(carry?47:57),2,1,milk);g.restore()
+      }
+    }
+    if(on&&!carry)glow(x,74,36,'#ffed9d',.14+.12*sin(t*3))
+    for(let i=0;i<2;i++){
+      const u=X(places[i]),y=244+R(sin(i*2.4)*3),hit=lit(q,i)
+      if(carry&&x===u&&!hit)glow(u,y-5,26,'#ffca65',h==='give'?.89:.65)
+      if(bridge)torch(u,y-5,hit,t)
+      else if(fin)bankSprig(u,i?1:-1,hit,t)
+      else leaf(u,y,hit,t)
+    }
+    if(bridge&&q.a===q.m){glow(X(q.a),173,25,'#fff19a',.75);goldRipple(X(q.a),190,t,milk)}
+  }
+  const objects=fin?{b:3,g:3,m:3,v:0}:bridge?{b:-3,a:0,m:0}:{b:-3,m:0,a:0}
+  const checks=[[fin?'两岸梅花都已开放':bridge?'两盏河灯都已点亮':'两朵荷花都沾过月色',all]]
+  if(fin)checks.push(['雁、月、舟重聚山口',solved])
+  submit(num,{name:fin?'孤舟归月':bridge?'月随船':'掬月',objects,start:{dew:0,buds:0},
+    enter:(s,q)=>num===12&&q.bank?.endsWith('b')?{...s,b:3}:s,
+    steps,actions,apply,afterMove,canMove,draw,solved,checks,
+    whisper:fin?'“两岸”各有一枝待放的梅。还记得如何把月色送给花，又如何让山衔月吗？':bridge?'先从桥洞掬月。月亮随船去了远处，下一次得让桥来找它。':'“掬水”要到水里去。还记得第一景，帆停在哪里才有光？',
+    idea:fin?'让船驶到月下，点水中月影取光。把光送到一岸，点亮梅枝，月会去对岸。两岸花开后，山动雁随，雁动舟随，舟动月逆。让雁、月、舟在山口相会。':bridge?'船与月、桥相合时，点水中月影取光。月随船走，点亮两侧的河灯。放下一盏后，移桥到新的月下，才能再次掬月。':'先把红帆停在月下，点水中月影，帆会染上月光。再把船移到花苞上方，点花让它开放。回到月下再掬一次。',
+    handoff:fin?'孤帆曾迎日而来，今夜载月而归。':bridge?'两盏灯火引来渔舟，水上已结薄冰。':'月色送到了两朵莲上，船正泊在花间。'
+  })
+}
+ferry(12);ferry(21);ferry(24)
+const full=q=>q.petals===31
+submit(13,{
+  name:'入荷',objects:{b:-2,m:0},start:{petals:10},steps:{b:{}},
+  enter:(s,q)=>A(q.b)===2?{...s,b:q.b}:s,
+  afterMove(p,q){
+    const j=[-3,-2,0,2,3].indexOf(q.b)
+    if(j>=0)q.petals^=1<<j
+    return q
+  },
+  draw(ctx,q,t){
+    g=ctx
+    for(const [i,k] of [-3,-2,0,2,3].entries()){
+      const x=X(k),y=244+R(sin(i*2.4)*3)
+      leaf(x,y,q.petals&(1<<i),t)
+      if(k===q.b)goldRipple(x,y+12,t)
+    }
+    if(full(q))for(const x of [187,245]){
+      ellipse(x,211,9,4,'#dc5f31');rect(x+5,209,2,2,dark);rect(x-4,208,6,1,'#ffd382')
+      for(let i=0;i<6;i++)rect(x-10-i,211-R(i/2),1,i+1,'#bb4a26')
+    }
+  },
+  solved:full,checks:[['五处荷花同时舒开',full]],
+  whisper:'“船冲荷叶开”。上一景开过的两朵还在，再经过一次会怎样？',
+  idea:'帆每次驶过一处花苞，花就打开。再驶过一朵开的花，它会合拢。让五朵同时打开。可以一格一格走，也能连续拖动。',
+  handoff:'小舟分开荷叶，露出两尾红鲤。'
+})
+const west=q=>q.g===q.t&&q.m===q.t&&A(q.c-q.m)>=2
+submit(19,{
+  name:'月满西楼',objects:{g:2,m:1,t:-2,c:4},steps:{g:{m:1},c:{m:-1}},
+  enter:(s,q)=>({...s,c:q.c===-2?-2:4}),
+  solved:west,checks:[['雁归西楼',q=>q.g===q.t],['月照楼头，云归远处',q=>q.m===q.t&&A(q.c-q.m)>=2]],
+  draw(ctx,q,t){
+    g=ctx
+    if(q.m===q.t&&A(q.c-q.t)>=2){glow(X(q.t),138,28,gold,.58);goldRipple(X(q.t),199,t)}
+  },
+  whisper:'西楼在左。雁还像第二景那样引月，天边的云也记得风向。',
+  idea:'把雁和月都移到左侧塔楼正上方，云与月相隔至少两格。雁领月同向走，云牵月反向走。月抵岸会停。',
+  handoff:'月光从西楼洒下，照见桥下半轮圆。'
+})
+const moored=q=>q.b===q.p&&q.g===q.p
+submit(23,{
+  name:'岸火',objects:{p:3,m:-2,g:-2,b:-3},steps:{g:{b:1,m:1},b:{g:-1,m:-1}},
+  solved:moored,checks:[['船泊岸火下',q=>q.b===q.p],['归雁飞到亭上',q=>q.g===q.p]],
+  draw(ctx,q,t){
+    g=ctx;const x=X(q.p)
+    torch(x,152,true,t)
+    if(q.g===q.p)glow(x,155,22,'#ffcd87',.51)
+    if(q.b===q.p)goldRipple(x,234,t)
+  },
+  whisper:'“宿”和“还”都指向岸边那盏火。带雁同行的月光，也得落回那里。',
+  idea:'把船和雁都带到亮灯的亭子面前。雁带着船和月一起走，船行却惊得雁反向飞。借两岸让跟随的景物停下。',
+  handoff:'舟与雁都回到了右岸，风又吹响两岸的枝叶。'
+})
+})()
+
+;
+// 渔火。The first three cells are boats, the last three their rippled images.
+// A second light travels on the stern. It is a real spare flame, not a counter.
+(() => {
+'use strict'
+const {sin,cos,PI,round:R,abs,min,max,pow}=Math
+const dyes=[
+  null,
+  ['#0b1d2b','#162e43','#254157','#466275','#94a9aa','#ffe9b1','#32475a','#354b5f'],
+  ['#1b3032','#2e4240','#5b6553','#867d54','#cdab6f','#ffe6b3','#34484a','#48574b'],
+  ['#102639','#213c52','#3a5a6d','#688696','#d4e2d9','#fff2c9','#32536a','#375368']
+]
+const positions=['左舟','中舟','右舟']
+const lightName=i=>positions[i%3]+(i<3?'的灯':'的倒影')
+const columns=[4,5,3,0,1,2]
+const uniform='111111'
+function family(no,name,objects,layout,lamps,whisper,idea){
+  const first=no<=9,wind=no===22,winter=no===22,night=no<=9
+  const palette=dyes[night?1:winter?3:2]
+  const start={lamps}
+  const lone=q=>['100100','010010','001001'].includes(q.lamps)
+  const light=q=>no===7?lone(q):q.lamps===uniform
+  const sky=q=>no===7?q.c===q.m:no===9?Math.abs(q.c-q.m)>=2:true
+  const solved=q=>light(q)&&sky(q)
+  const sprites=[]
+  // The bow speaks to the next boat's reflection, the reflection to its own
+  // bow. In wind, a lone light on the water drifts downstream instead.
+  function target(q,i){
+    if(wind&&i>=3&&q.lamps[i]==='1')return 3+(i+1)%3
+    return columns[i]
+  }
+  function allowed(q,i){
+    return first||(+q.lamps[i]>0&&+q.lamps[target(q,i)]<2)
+  }
+  function actions(q){
+    if(solved(q))return []
+    const moves=[]
+    for(let i=0;i<6;i++)if(allowed(q,i)){
+      const [x,y,h]=layout[i%3]
+      moves.push({id:'wick'+i,x,y:y+(i<3?-1:1)*R(h*.65)+(i>=3?2:0),r:16,rx:R(h*1.75)+5,ry:R(h*.65)+1,box:true,label:'点'+lightName(i)})
+    }
+    return moves
+  }
+  function apply(q,id){
+    const i=Number(id.slice(4))
+    if(!Number.isInteger(i)||i<0||i>=6||!allowed(q,i))return q
+    const j=target(q,i),a=Array.from(q.lamps,Number)
+    if(first){
+      a[i]^=1;a[j]^=1
+      if(i>=3&&no!==7)a.push(a.splice(3,1)[0])
+    }
+    else {a[i]--;a[j]++}
+    return {...q,lamps:a.join('')}
+  }
+  function lamp(i,second=false){
+    const [x,y,h,dir]=layout[i%3],a=x+dir*R((second?-19:17)*h/18)
+    const height=R((second?11:13)*h/18)
+    return [a,y+(i>=3?2+height:-height)]
+  }
+  // Untinted boat sprite cached once. The reflection is individually
+  // resampled by row, so a dark boat may still throw a second lamp.
+  function skin(i){
+    if(sprites[i])return sprites[i]
+    const [, ,h,d]=layout[i]
+    const c=document.createElement('canvas');c.width=88;c.height=26
+    const g=c.getContext('2d')
+    Brush.boat(g,44,25,h,7+i,d,palette)
+    return sprites[i]=c
+  }
+  let prev=null,flight=null,clock=0
+  function draw(ctx,q,t,won,hover){
+    ctx.save()
+    const pick=won||!hover?.startsWith('wick')?-1:Number(hover.slice(4))
+    if(!t||t<clock||t-clock>.8){prev=null;flight=null}
+    if(prev&&prev.lamps!==q.lamps){
+      flight=null
+      const m=actions(prev).find(a=>apply(prev,a.id).lamps===q.lamps)
+      if(m){
+        const i=Number(m.id.slice(4)),j=target(prev,i)
+        flight={at:t,i,j,was:prev,from:lamp(i,prev.lamps[i]==='2'),to:lamp(j,q.lamps[j]==='2')}
+      }
+    }
+    prev=q;clock=t
+    let progress=flight?min(1,(t-flight.at)/.51):1
+    if(progress>=1)flight=null
+    function box(x,y,w,h,c,a=1){
+      ctx.globalAlpha=a;ctx.fillStyle=c
+      ctx.fillRect(R(x),R(y),R(w),R(h))
+    }
+    function haze(x,y,r,c,a){
+      const g=ctx.createRadialGradient(x,y,0,x,y,r)
+      g.addColorStop(0,c);g.addColorStop(1,c+'00')
+      box(x-r,y-r,2*r,2*r,g,a)
+    }
+    function coal(x,y,a=1){
+      haze(x,y,6,'#ffbb44',.78*a)
+      box(x-1,y-1,3,3,'#c75620',.65*a)
+      box(x-1,y-1,2,2,'#fff5ac',a)
+      box(x,y,1,1,'#fffbe6',a)
+    }
+    const ybob=layout.map(([x],k)=>R(.64*sin(t*1.25+k*4+x)))
+    function hull(i){
+      const [x,y,h,dir]=layout[i],ship=skin(i),bob=ybob[i]
+      ctx.globalAlpha=1;ctx.drawImage(ship,x-44,y-25+bob)
+      for(let j=0;j<=h+1;j++){
+        const dy=R(sin(j*.89+t*2)*j*.09+sin(j*1.7-t*.8)*.7)
+        ctx.globalAlpha=(.67-.38*j/h)*(j%4===2?.52:1)
+        ctx.drawImage(ship,0,25-j,88,1,x-44+dy,y+2+j-bob,88,1)
+      }
+      for(let j=0;j<7;j++){
+        const xx=x+dir*((j%2===1?-1:1)*(8+j*3)+3*sin(t+j*.7))
+        box(xx-6,y+j%3,5+j,1,palette[5],.45-j*.036)
+      }
+      const [px,py]=lamp(i)
+      box(px-dir*2,y-5+bob,3,1,palette[4],.65)
+    }
+    function lantern(i,spare,on,active){
+      const [x,y]=lamp(i,spare),[u,base,h,dir]=layout[i%3]
+      const wave=ybob[i%3],water=i>=3,yy=y+(water?-wave:wave),flame=.5+.5*sin(t*3.1+x)
+      const dark=palette[0],wick=on?'#e46524':palette[2],a=water?.88:1
+      const strength=active?.88:night?.59:.48
+      if(spare){
+        const pole=x-dir*3,top=yy+(water?5:-5),foot=base+(water?7:wave-R(h*.29))
+        box(pole,min(foot,top),1,abs(top-foot)+1,dark,a*.9)
+        box(min(pole,x),top,4,1,dark,a)
+      }
+      if(on||active)haze(x,yy,on?19:11,'#ffb440',on?strength+.13*flame:.29)
+      if(!water){
+        box(x-2,yy-4,5,1,dark)
+        box(x-3,yy-3,7,7,dark)
+        box(x-2,yy-3,5,6,wick)
+        box(x-1,yy-2,3,4,on?'#ffca49':palette[1])
+        box(x,yy-2,1,4,on?'#fffbd5':palette[3])
+        box(x-2,yy+3,5,1,dark);box(x,yy+4,1,2,on?'#d54b22':dark)
+        if(on){
+          box(x-6*dir,base-7+wave,5,1,'#ffc26a',.53)
+          for(let k=0;k<4;k++)box(x+sin(t+2*k)*3-k,base+3+k*3,4+k,1,'#ffd77a',.49-k*.08)
+        }
+      }else{
+        const dx=R(sin(t*1.72+i))
+        box(x-3,yy-3,6,1,dark,.76)
+        box(x-3+dx,yy-2,7,5,on?'#cc5227':dark,.82)
+        box(x-2,yy-2,5,2,on?'#ffb53a':palette[2],.95)
+        box(x-2+dx,yy+1,5,2,on?'#ffdc72':palette[1],.96)
+        box(x-1,yy-1,3,2,on?'#fffbdb':palette[3],.92)
+        box(x-3+dx,yy+3,7,1,dark,.7)
+        if(on){
+          for(let j=0;j<7;j++){
+            const dr=R(3*sin(t*1.6+j+x))
+            box(x+dr-4,yy+5+2*j,j%3+4,1,j%2?'#ff993b':'#fff1a2',(.79-j*.09)*(.8+.2*sin(t+j)))
+          }
+        }
+      }
+      if(active){
+        haze(x,yy,11,'#ffeb9c',.48)
+        for(let j=0;j<2;j++){
+          const v=t*.8+j*.47
+          coal(x+9*cos(v*2+j*3),yy-4-5*sin(v+j),.76)
+        }
+      }
+    }
+    function floe(i,a=1){
+      const [x,y,h]=layout[i],base=y+h+5
+      for(let j=-3;j<=3;j++){
+        const xx=x+j*9,yy=base+(j*j%3)*3-R(abs(j)*1.7)
+        const w=6+(j+4)%4
+        box(xx-4,yy+2,w,2,'#375976',.86*a)
+        box(xx-5,yy,w+1,2,'#96c2d2',a)
+        box(xx-3,yy-1,w-3,2,'#eefaf9',a)
+        box(xx-3+j%3,yy+1,w-2,1,'#caecec',a)
+        box(xx+j*2,yy+5,4,1,'#efffff',a)
+      }
+    }
+    for(let i=0;i<3;i++){
+      hull(i)
+      if(winter&&q.lamps[i+3]==='0')floe(i)
+      else if(winter&&flight&&flight.was.lamps[i+3]==='0'){
+        floe(i,1-progress)
+        const [x,y,h]=layout[i]
+        for(let j=0;j<13;j++)box(x+sin(j*2.3)*(23+progress*12),y+h+5+cos(j)*progress*11,3,2,'#f7ffff',1-progress)
+      }
+    }
+    for(let i=0;i<6;i++){
+      const n=+q.lamps[i],active=i===pick
+      lantern(i,false,n>0,active&&n<2)
+      if(n===2)lantern(i,true,true,active)
+      if(n>0){
+        const [x,y]=lamp(i)
+        if(i<3)for(let k=0;k<(night?4:2);k++){
+          const speed=.65+k*.13
+          let a=.48+.42*cos(2*t*speed+i+k)
+          const u=x+cos(t*speed+k*1.96+i)*(13+k*8),v=y-6+sin(t*1.25+i+k*3)*(7+k*2)
+          haze(u,v,3,'#ffe17a',a*.42)
+          box(u,v,1,1,'#fff18e',a)
+        }
+      }
+    }
+    function lift(from,to,f,a=1){
+      const [x,y]=from,[u,v]=to
+      const xx=x+(u-x)*f+sin(f*PI)*(abs(x-u)<40?16:0)
+      const yy=y+(v-y)*f-sin(f*PI)*(abs(x-u)<40?2:16)
+      coal(xx,yy,a)
+    }
+    if(flight){
+      const {from,to}=flight
+      lift(from,to,progress)
+      if(progress>.11)lift(from,to,progress-.1,.4)
+    }else if(pick>=0&&allowed(q,pick)){
+      const other=target(q,pick),from=lamp(pick,q.lamps[pick]==='2'),to=lamp(other,q.lamps[other]==='1'&&!first)
+      const f=(t*.89)%1
+      lift(from,to,f,.88);haze(to[0],to[1],11,'#ffce67',.32+.16*sin(t*4))
+    }
+    if(no===8||no===9){
+      const f=flight&&flight.i>=3?progress:-1
+      for(let j=0;j<24;j++){
+        const x=169+(373+j*15.49-(f<0?t*7%373:f*80))%373
+        const y=218+(j*17.3)%42
+        box(x,y,4+(j%5),1,'#ffedc2',f<0?.12:.46*(1-f))
+      }
+    }
+    if((no===8||no===9)&&q.lamps==='111111'){
+      for(let j=0;j<80;j++){
+        let xx=154+(j*43.67)%338,yy=180+(j*13.73)%84
+        let k=.35+.33*sin(t*1.7+xx)
+        if(j%5===0)haze(xx,yy,5,'#ffdf80',k*.65)
+        box(xx+sin(t+j)*2,yy,j%4+1,1,'#ffeda4',k)
+      }
+    }
+    ctx.restore()
+  }
+  const checks=[['船上的三盏灯各归一舟',q=>q.lamps.slice(0,3)==='111'],['水中的三盏灯各归一影',q=>q.lamps.slice(3)==='111']]
+  if(no===7)checks.splice(0,2,['云掩明月',sky],['只留一盏灯与它的影子',lone])
+  if(no===9)checks.unshift(['云退到江畔，露出整轮月亮',sky])
+  const steps=no===7||no===9?{c:{}}:{}
+  function afterMove(p,q,k){
+    if(no!==9)return q
+    const j=(Math.min(p.c,q.c)+6)%3
+    return apply(q,'wick'+j)
+  }
+  return {name,objects,start,actions,apply,solved,draw,whisper,idea,checks,steps,afterMove,quietSky:true}
+}
+const boats=[[190,204,15,1],[307,226,19,1],[455,198,14,-1]]
+const reach=q=>['100100','010010','001001'].includes(q.lamps)
+const lamps=window.FirePuzzles={
+  7:family(7,'孤光',{m:0,c:-1},boats,'101110',
+    '“月黑”可借上一景的云。只留一点灯，别忘了水中那一点也该是它的。',
+    '移云遮月。点船灯，它与右邻的灯影一起变亮或熄灭，最右边连到最左。点水里的灯影，它和自己的船灯一起明灭。最后只留一盏船灯和正下方的影子。'),
+  8:family(8,'满河星',{m:0,c:0},boats,'010010',
+    '还是方才那一点萤。读到“簇浪”，试着碰一下暗处的水。',
+    '点水中灯影，它和正上方的灯一起明灭，随后风会把三道灯影向左推一位。点船灯仍带动右邻灯影。让三舟三影同时亮起。'),
+  9:family(9,'千灯一月',{m:0,c:0},boats,'111111',
+    '“千灯”已在水上，“一月”却还藏在云里。云起风生，灯也会摇。',
+    '把云移到左边或右边的远山上，离月亮至少两格。风会拨动船灯与右邻灯影。点船仍带动右邻灯影。点影会带动上方的灯，随后灯影一起向左。让六点灯光与明月同时照亮。'),
+  22:family(22,'灯灯不绝',{m:-3},boats,'202200',
+    '“一灯一灯”，每舟一盏，每影一盏。有些船的尾巴上，多了什么？',
+    '船灯送往右邻的水影，最右连回最左。水中单灯随波向右，双灯才能分一盏回自己的船。让三船三影各亮一盏，薄冰自会消融。')
+}
+lamps[7].handoff='一点渔火落在水里，江上起了微风。'
+lamps[8].enter=(start,q)=>reach(q)?{...start,lamps:q.lamps}:start
+lamps[8].handoff='万点金光铺满河面，还欠天上一月。'
+lamps[9].handoff='云开月明，水底的月却漂远了。'
+lamps[22].enter=(start,q)=>q.m===3?{...start,lamps:'022002',m:3}:start
+lamps[22].handoff='冰消了，渔舟沿着火光找到了岸。'
+})()
+
+;
+// 鱼跃开莲。The body of the fish, the landing leaf and the lotus are separate
+// layers: the blossom belongs to a position in the pond, never to a fish.
+(() => {
+  'use strict'
+  const RED='<>',ISH='<>}{',turn={'>':'<','<':'>','{':'}','}':'{'},direction=v=>v==='>'||v==='}'?1:-1
+  const count=n=>n.toString(2).replace(/0/g,'').length,cn='零一二三四五六七八九'
+  const R=Math.round,S=Math.sin,C=Math.cos
+  const palR=['#492d24','#922f26','#cc4027','#f2652f','#ff9040','#ffcf77','#fff4d4','#171f24','#fff8bc']
+  const palW=['#143745','#31586a','#6994a4','#a3c2c5','#dce7db','#f9f7e2','#fffef0','#132939','#ffd172']
+  // Slightly asymmetrical spreading tail, striped flank, gold iris.
+  const carp=[
+   '..................0.............',
+   '...............00020............',
+   '00..........00023420............',
+   '.010......00123432310...........',
+   '..0320...012455666454000........',
+   '...0431002344334654533100.......',
+   '...014323434323554332222100.....',
+   '....0234323334224333344554320...',
+   '....01323323232333233467844210..',
+   '...0321112232222333323478654420.',
+   '..0320..011123212232234554432100',
+   '.010......00012344323443321100..',
+   '00..........0012332232111000....',
+   '...........01245200000000.......',
+   '...........00210.................',
+   '.............00..................'
+  ]
+  const lotus=[
+   '............6............',
+   '...........656...........',
+   '.......6...545...6.......',
+   '.......65.55455.56.......',
+   '..6....65554445556....6..',
+   '...665.54443334445.566...',
+   '...6545443566653445456...',
+   '....54443888888834445....',
+   '6....544455666554445....6',
+   '.65554433456565433445556.',
+   '..654443325545523344456..',
+   '....54443324442333445....',
+   '......4433222223344......',
+   '.........2222222.........'
+  ]
+  const closed=[
+   '.......6.......',
+   '......656......',
+   '.....65456.....',
+   '....6554456....',
+   '....6443446....',
+   '...654434456...',
+   '...544323445...',
+   '...443323344...',
+   '...343323343...',
+   '....3432343....',
+   '.....32223.....',
+   '......222......'
+  ]
+  const rose=['','','#913442','#c5424e','#f55b55','#ff9890','#ffe7c9','','#ffb744']
+  const ivory=['','','#548496','#8ebac2','#c5dedb','#f4f6df','#fffef6','','#ffbe50']
+  function art(c,night,snow){
+    const ink=night?'#0f2b3a':'#153c40', dark=night?'#18434c':'#25534e',
+          jade=night?'#235a60':'#34695b',light=night?'#4e8882':'#698f68',rim=night?'#8ab3a2':'#a5b879',
+          foam=night?'#c2e0db':'#fff7de'
+    function dot(x,y,col,w=1,h=1){c.fillStyle=col;c.fillRect(R(x),R(y),w,h)}
+    function stripe(x,y,width,col){dot(x-width,y,col,2*width+1)}
+    function disk(x,y,w,h,col){
+      for(let j=-h;j<=h;j++)stripe(x,y+j,R(w*Math.sqrt(1-j*j/(h+.2)**2)),col)
+    }
+    // Perspective is built into the drawing. Distant fins are shorter and the
+    // foreground leaves cast longer, broken reflections.
+    function sprite(x,y,pixels,colors,d=1,scale=1,tail=0){
+      const w=R(pixels[0].length*scale),h=R(pixels.length*scale)
+      for(let j=0;j<h;j++){
+        const row=pixels[Math.floor((j+.5)/h*pixels.length)]
+        for(let i=0;i<w;i++){
+          const v=row[Math.floor((i+.5)/w*pixels[0].length)]
+          if(v!=='.'&&v!==undefined)dot(x+d*(i-(w>>1)),y+j-(h>>1)+tail*Math.max(0,1-i/(w*.36)),colors[+v])
+        }
+      }
+    }
+    function leaf(x,y,w,h,d=1){
+      const base=snow?'#416678':jade, low=snow?'#254859':dark, hi=snow?'#82a5af':light
+      c.save();c.globalAlpha=.26
+      stripe(x-1,y+h+3,R(w*.74),ink);stripe(x-2,y+h+5,R(w*.37),ink)
+      stripe(x+d*R(w*.7),y+h+4,3,base)
+      c.restore()
+      disk(x,y+1,w,h,low);disk(x,y,w,h,base)
+      stripe(x,y-h,R(w*.39),rim)
+      stripe(x,y-h+1,R(w*.75),hi)
+      for(let i=1;i<w;i++){
+        const f=i/w
+        if(f<.82)dot(x-i*d,y-h*.66*f,hi)
+        dot(x+i*d,y+f*h*.47,low)
+        if(f<.79)dot(x-i*d,y+f*h*.74,low)
+        if(f<.58)dot(x-f*5*d,y+f*h,hi)
+        if(f>.45)dot(x+i*d,y-f*h*.51,ink,1,R(1.7*f))
+      }
+      if(snow){
+        stripe(x-d,y-h,R(w*.54),'#c1d6da')
+        stripe(x-d*2,y-h+1,R(w*.48),'#eef4e9')
+        dot(x-d*R(w*.45),y-h+2,'#ddebee',R(w*.48))
+        dot(x+d*R(w*.65),y,'#ddebee',2)
+      }else if(w>=10){
+        dot(x-d*4,y-2,foam,2);dot(x-d*3,y-1,rim,2)
+      }
+    }
+    function wake(x,y,t,a=1){
+      c.save()
+      for(let i=0;i<6;i++){
+        let phase=(i*.375+t*.63)%1
+        const d=i%2?1:-1,span=2+R(4*S(phase*3.14)),offset=R((.32+phase)*15)
+        c.globalAlpha=(.22+.49*S(phase*3.14))*a
+        dot(x+d*offset-span/2,y+1+R(phase*5),i===4?dark:foam,span)
+      }
+      c.restore()
+    }
+    function island(x,y,i,s){
+      const d=S(i*2.13+x)>0?-1:1,dx=R(S(i*4.2)*5),w=R((12+3*C(.43*x))*s)
+      const base=y-R(16*s+1.5*S(i*4.73)),h=R(w*.3),u=x+dx
+      if(i%3!==1)leaf(u+d*R(w*.85),base+4,R(w*.64),R(h*.64),-d)
+      leaf(u,base,w,h,d)
+      if(i%3===1||i===0)leaf(u-d*R(w*1.1),base-3,5,2,d)
+      if(i%3===2)leaf(x-9*d,base-5,4,1,-d)
+      return [u,base,d]
+    }
+    function flower(x,y,d,type,open,flash,t,scale){
+      const white=type==='w',p=white?ivory:rose
+      const sway=R(S(x+t*1.33)+(flash?S(t*4)*1.6:0))
+      const h=R((10+3*C(x*.18))*scale)+(flash>0?3:flash<0?-2:0)
+      for(let j=0;j<h;j++){
+        const u=x+(d*2+sway)*j/h
+        dot(u,y-j,ink,2)
+        if(!snow)dot(u-1,y-j,light)
+      }
+      x+=d*2+sway;y-=h+3
+      if(flash>0){
+        dot(x-5,y-1,p[4],3,3);dot(x+3,y-2,p[5],3,3)
+      }
+      sprite(x,y,open?lotus:closed,p,1,scale*(flash<0?.83:1))
+      if(open)stripe(x,y,2,'#ffe584')
+      if(snow){
+        dot(x-1,y-R(scale*5),foam,3);dot(x+1,y-R(scale*4),foam,2)
+        if(open){dot(x-7,y-2,foam,3);dot(x+5,y-1,foam,3)}
+      }
+      if(flash<0){
+        const u=(t*.57)%1
+        dot(x+10*d+u*d*7,y+u*11,p[5],3,2)
+      }
+    }
+    function fish(x,y,v,t,hover,scale,air=false){
+      const d=direction(v),red=RED.includes(v),phase=t*2.33+x*.077
+      const wave=R(S(phase)*1.3)
+      const a=x+(hover?d*4:S(phase*.57)*1.4),b=y+wave-(hover?3:0)
+      c.save()
+      if(!air){
+        c.globalAlpha=.24
+        stripe(a,b+6,R(10*scale),ink);stripe(a+d*4,b+8,R(6*scale),ink)
+        c.globalAlpha=.2
+        stripe(a-d*3,b+10,R(5*scale),red?palR[1]:palW[0])
+        c.globalAlpha=hover?1:.95
+      }
+      const tail=hover?3.1*S(phase*3):1.7*S(phase*1.7)
+      sprite(a,b,carp,red?palR:palW,d,scale,tail)
+      dot(a+R(7*scale)*d,b,ink,2,2);dot(a+R(8*scale)*d,b,'#fffcef')
+      if(!air){
+        c.globalAlpha=hover?.84:.5
+        dot(a-R(d*13*scale),b+3,foam,5)
+        dot(a-R(d*6*scale),b+5,foam,9)
+        dot(a+R(d*8*scale),b+4,foam,5)
+        c.globalAlpha=.18
+        dot(a-R(10*scale),b+4,night?'#729eac':'#a6c3bd',R(20*scale),3)
+        const head=a+R(17*d*scale)
+        for(let j=0;j<3;j++){
+          const k=(t*.8+j/3)%1
+          c.globalAlpha=.9*(1-k)
+          dot(head+d*3*k,b-1-k*6,foam,k<.6?2:1)
+        }
+        wake(a-9*d,b+4,t,hover?1:.4)
+      }
+      c.restore()
+    }
+    function mirror(x,y,type,t,alpha=1){
+      // Draw the petals from the same pixel rows as the flower, in reverse.
+      const pal=type==='r'?rose:ivory
+      c.save()
+      for(let j=0;j<lotus.length;j++){
+        const row=lotus[lotus.length-1-j]
+        const offset=R(1.3*S(t*2+j*1.1+x)+.7*C(j*2.2))
+        c.globalAlpha=(j%5===3?.48:.83)*alpha
+        for(let k=0;k<row.length;k++)if(row[k]!=='.'){
+          const u=x+offset+k-12
+          dot(u,y+j,pal[row[k]])
+          if(j===7||j===9)dot(u+1,y+j,pal[row[k]])
+        }
+      }
+      c.globalAlpha=.56*alpha
+      dot(x-16+S(t*2)*3,y+3,foam,8);dot(x+5,y+9,foam,11)
+      dot(x-7+C(t*1.7)*4,y+15,foam,13)
+      c.restore()
+    }
+    function birds(x,y,t,f,number=3){
+      c.save();c.globalAlpha=1-f
+      for(let j=0;j<number;j++){
+        const u=x-14*j+f*(33+j*8),v=y-[0,7,3][j]-f*(26+7*j)+1.2*S(t*2+j)
+        const size=6-j
+        for(let k=0;k<=size;k++){
+          const b=v-R(Math.sqrt(k/size)*size*(.64+.28*S(3.2*t+j+u*.043)))
+          dot(u+k,b,ink,1,k<3?2:1)
+          dot(u-k,b+(k>2?1:0),ink)
+        }
+        dot(u,v,ink,3);dot(u+3,v-1,'#8f4329',2)
+      }
+      c.restore()
+    }
+    function petals(x,y,t,f){
+      c.save()
+      for(let j=0;j<9;j++){
+        const a=x-40+8*j+f*24+7*C(t*2+j),b=y+f*39+4*S(t+j*2)
+        c.globalAlpha=S(f*Math.PI)*.95
+        dot(a,b,rose[3+j%3],3);dot(a+1,b-1,rose[5+j%2],2)
+      }
+      c.restore()
+    }
+    return {fish,flower,island,wake,dot,mirror,birds,petals}
+  }
+  function pond(num,name,objects,grid,buds,whisper,idea,handoff){
+    const n=grid.length,flocks=num===15,mirror=num>=17,colors=num===16,cloud=num===18
+    const sites=n===5?[[187,207],[245,227],[315,239],[391,219],[458,214]]:
+      num>=16?[[164,224],[218,218],[269,227],[315,221],[368,228],[420,219],[469,225]]:
+      [[171,221],[220,236],[269,229],[311,210],[363,218],[419,240],[472,223]]
+    const X=i=>sites[i][0],Y=i=>sites[i][1]+(mirror?19:0),scale=i=>.83+(sites[i][1]-205)*.006
+    const target=[...buds].reduce((b,v,i)=>v===' '?b:b|1<<i,0)
+    // A school facing a full bank turns to look for open water.
+    function face(g){
+      const lo=g.indexOf('.'),hi=g.lastIndexOf('.')
+      return [...g].map((v,i)=>ISH.includes(v)&&((i<lo&&direction(v)<0)||(i>hi&&direction(v)>0))?turn[v]:v).join('')
+    }
+    const start={pond:face(grid),bloom:mirror?target:0,...(mirror?{shadows:cloud?buds:' rrrww '}:{})}
+    const bounds={c:[-2,4]}
+    function blow(w,d){
+      const row=w.slice(1,-1)
+      return ' '+row.slice(-d)+row.slice(0,-d)+' '
+    }
+    function afterMove(p,q){
+      if(q.c<bounds.c[0]||q.c>bounds.c[1])return p
+      q.shadows=blow(p.shadows,q.c-p.c)
+      return q
+    }
+    function jump(q,i){
+      const g=[...q.pond],v=g[i],d=direction(v),red=RED.includes(v)
+      let j=i+d,mask=q.bloom
+      while(j>=0&&j<n&&g[j]!=='.'){
+        if(!mirror&&buds[j]!==' '){
+          if(!colors||buds[j]===(red?'r':'w'))mask|=1<<j
+          else mask&=~(1<<j)
+        }
+        j+=d
+      }
+      if(j<0||j>=n)return null
+      g[i]='.';g[j]=v
+      const next={...q,pond:face(g.join('')),bloom:mask}
+      if(mirror){
+        // Only the flowers above the fish leapt over turn in the water.
+        const a=Math.min(i,j)+1,b=Math.max(i,j)
+        next.shadows=q.shadows.slice(0,a)+[...q.shadows.slice(a,b)].reverse().join('')+q.shadows.slice(b)
+      }
+      return {i,j,v,next}
+    }
+    function actions(q){
+      const a=[]
+      for(let i=0;i<n;i++)if(ISH.includes(q.pond[i])){
+        a.push({id:'fish'+i,label:'点从左数第'+cn[a.length+1]+'尾鱼',x:X(i),y:Y(i),r:18})
+      }
+      return a
+    }
+    function apply(q,id){
+      const i=Number(id.slice(4))
+      return ISH.includes(q.pond[i])?(jump(q,i)?.next||q):q
+    }
+    const clear=q=>Math.abs(q.c-q.m)>=3
+    const solved=q=>mirror?q.shadows===buds&&(!cloud||clear(q)):(q.bloom&target)===target
+    let prev=null,flight=null,clock=0,scatter=null,wind=null
+    function draw(ctx,q,t,won,hover){
+      ctx.save()
+      const a=art(ctx,false,false)
+      let hi=hover?.startsWith('fish')?Number(hover.slice(4)):-1
+      if(won||!ISH.includes(q.pond[hi]))hi=-1
+      if(!t||t<clock||t-clock>.9){prev=null;flight=null;scatter=null;wind=null}
+      if(cloud){
+        // Wisps still trail across the moon until the cloud reaches a bank.
+        const x=320+45*q.c
+        ctx.save()
+        for(const side of [-1,1]){
+          for(const [u,w,y,h,color] of [[30,49,76,2,'#d1b899'],[45,54,78,1,'#d4bb9a'],
+            [27,64,83,3,'#a29d86'],[54,50,85,1,'#a29d86'],[20,53,88,2,'#90937f'],[59,22,91,1,'#d1b899']]){
+            a.dot(x+side*u-(side<0?w:0),y,color,w,h)
+          }
+        }
+        ctx.globalAlpha=.14*(1-Math.abs(q.c-q.m)/3)
+        a.dot(0,0,'#17374a',640,268)
+        ctx.restore()
+        a.birds(224,42,t,0,2)
+        if(prev&&prev.pond===q.pond&&prev.shadows!==q.shadows){
+          flight=null
+          const d=[-2,-1,1,2].find(d=>blow(prev.shadows,d)===q.shadows)
+          wind=d?{d,at:t,source:prev.shadows}:null
+        }
+      }
+      if(prev&&prev.pond!==q.pond){
+        flight=null;wind=null
+        const i=[...prev.pond].findIndex((v,k)=>ISH.includes(v)&&q.pond[k]==='.')
+        if(i>=0){
+          const s=jump(prev,i)
+          if(s&&s.next.pond===q.pond&&s.next.bloom===q.bloom&&s.next.shadows===q.shadows){
+            flight={...s,at:t,old:prev}
+            if(flocks&&prev.bloom!==q.bloom)scatter={at:t+.16,bits:q.bloom&~prev.bloom}
+          }
+        }
+      }
+      prev=q;clock=t
+      const h=hi>=0?jump(q,hi):null
+      const f=flight?Math.min(1,(t-flight.at)/(mirror?.58:.4)):1
+      if(f>=1)flight=null
+      const breeze=wind?Math.min(1,(t-wind.at)/.36):1
+      if(breeze>=1)wind=null
+      if(scatter&&t-scatter.at>1.05)scatter=null
+      const m=flight&&f<.5?flight.old.bloom:q.bloom
+      const under=(s,k)=>s&&Math.min(s.i,s.j)<k&&k<Math.max(s.i,s.j)
+      const leaves=[]
+      for(let i=0;i<n;i++){
+        const x=X(i),y=sites[i][1]
+        const [u,v,d]=a.island(x,y,i,scale(i))
+        leaves[i]=[u,v]
+        if(buds[i]===' ')continue
+        const bit=1<<i,on=m&bit,change=h&&((h.next.bloom^m)&bit)
+        a.flower(u,v,d,buds[i],on,change?(on?-1:1):0,t,scale(i))
+        if(flocks){
+          const part=scatter&&(scatter.bits&bit)
+          const z=part?Math.max(0,(t-scatter.at)/1.05):0
+          const top=[0,56,0,33,0,50][i]
+          if(!(q.bloom&bit)||part)a.birds(u+14,top,t,z)
+          if(part)a.petals(u,v-20,t,z)
+        }
+      }
+      if(mirror){
+        for(let i=1;i<n-1;i++){
+          const [u,v]=leaves[i],hit=under(flight,i)
+          if(wind){
+            const dest=i+wind.d,j=(dest+4)%5+1
+            const [p,r]=leaves[j],slide=(1-C(breeze*Math.PI))*.5
+            const y=v+9+(r-v)*slide
+            if(dest===j)a.mirror(u+(p-u)*slide,y,wind.source[i],t)
+            else{
+              a.mirror(u+wind.d*31*slide,y,wind.source[i],t,1-slide)
+              a.mirror(p-wind.d*31*(1-slide),y,wind.source[i],t,slide)
+            }
+            a.wake(u,v+13,t,.88)
+            continue
+          }
+          const dest=hit?flight.i+flight.j-i:i
+          const [p,r]=leaves[dest]
+          const du=hit?(1-C(f*Math.PI))*.5:0
+          const x=u+(p-u)*du,y=v+9+(r-v)*du+(hit?Math.sign(dest-i)*6*S(f*Math.PI):0)
+          a.mirror(x,y,hit?flight.old.shadows[i]:q.shadows[i],t)
+          if(under(h,i)||hit)a.wake(x,y+8,t,.93)
+        }
+      }
+      if(h)a.wake(X(h.j),Y(h.j),t,.85)
+      for(let i=0;i<n;i++){
+        if(ISH.includes(q.pond[i])&&i!==flight?.j)a.fish(X(i),Y(i)-1,q.pond[i],t,hi===i,scale(i))
+      }
+      if(flight){
+        const {i,j,v}=flight
+        const x=X(i)+(X(j)-X(i))*f,y=Y(i)+(Y(j)-Y(i))*f
+        a.fish(x,y-1-S(f*Math.PI)*(Math.abs(j-i)>1?(mirror?61:45):10),v,t,false,scale(i)+(scale(j)-scale(i))*f,true)
+        a.wake(X(i),Y(i),t,1-f)
+        if(f>.55)a.wake(X(j),Y(j),t,1)
+      }
+      ctx.restore()
+    }
+    const checks=mirror?[['五朵花和水里的花影颜色一一相同',q=>q.shadows===buds]]:colors?['r','w'].map((v,k)=>[(k?'白':'红')+'莲全部盛开',q=>[...buds].every((b,i)=>b!==v||(q.bloom&1<<i))]):[[flocks?'三处荷动，三群鸟散':'两朵莲花都盛开',solved]]
+    if(cloud)checks.unshift(['浮云退到一岸，月轮全露',clear])
+    const status=q=>mirror?'影合 '+[...buds].filter((v,i)=>v!==' '&&q.shadows[i]===v).length+' / 5':'莲开 '+count(q.bloom)+' / '+count(target)
+    const enter=(entry,prior)=>({
+      ...entry,pond:prior.pond,
+      shadows:cloud?prior.shadows:entry.shadows
+    })
+    return {name,objects,start,actions,apply,solved,draw,whisper,idea,checks,status,handoff,quietSky:flocks||cloud,
+      ...(mirror?{enter}:{}),
+      ...(cloud?{steps:{c:{}},afterMove,bounds}:{})}
+  }
+  window.PondPuzzles={
+    14:pond(14,'鱼跃',{m:1},'>>...',' x x ',
+      '莲叶底下留一尾，另一尾才借得这一跃。',
+      '点鱼，它会顺着鱼头游到前方最近的空位。让一尾鱼留在花苞下，再让另一尾跃过它，头顶的花就开了。无处可去时，鱼会转身。',
+      '荷香引来三群飞鸟。'),
+    15:pond(15,'鸟散',{m:1},'..><<..',' x x x ',
+      '新荷动一处，飞鸟散一群。几尾并游，能动几处荷？',
+      '还是跃过同伴，让它头顶的花开。几尾鱼排紧时，能一跃越过整排。让三朵荷花都开，惊起三群飞鸟。',
+      '余花落尽，红白两色浮出水面。'),
+    16:pond(16,'红白',{m:1},'>}.>...',' w rw  ',
+      '红白共塘，认一认跃出水面的颜色。',
+      '每次鱼跃，越过的同伴头顶的花都会回应。红鱼跃过，红莲开而白莲合。白鱼跃过则相反。让两色莲花同时开。',
+      '红白莲又开两朵，水下却乱了影。'),
+    17:pond(17,'花影',{m:1},'..>{<..',' wrrwr ',
+      '从花往水中点对。一跃越过两尾，哪两朵影子换了地方？',
+      '点鱼，让它一跃越过两尾或三尾同伴。只看被跃过的鱼，它们头顶那一段花影会左右倒转。先并鱼，再借跳跃调换花影，直到每一朵都和水面上的莲花同色。',
+      '花影一一相合，云却遮住了月。'),
+    18:pond(18,'弄影',{m:1,c:1},'..<}.>.',' wrrwr ',
+      '云开一寸，花影也随风挪一寸。还记得谁能拨动两朵影子吗？',
+      '将云移到最左或最右，让整轮月亮露出来。风会把花影带向同一边，尽头的影子从另一端回来。照上一景的办法，让一尾鱼跃过另外两尾，交换它们头顶的花影。月圆时，五朵花和影子要一一同色。',
+      '月照花影，双鸟引雁归西楼。')
+  }
+})()
+
+;
+// 借景 · 同一个状态机用于输入、撤回、存档和按需的下一步提示。
+(() => {
+const NAMES={s:'落日',m:'明月',b:'轻舟',t:'古塔',g:'归雁',a:'石桥',l:'河灯',c:'浮云',f:'莲花',v:'双峰',p:'孤亭',u:'上弦',d:'下弦'}
+const chapters=[['照影'],['分光'],['荷动'],['归舟']]
+const levels=[]
+const idle=()=>[]
+const setup={...window.InkPuzzles,...window.FirePuzzles,...window.PondPuzzles}
+for(let i=0;i<24;i++){
+  const cfg=setup[i+1]
+  if(!cfg)throw Error('缺景 '+(i+1))
+  const {objects={},steps={}}=cfg
+  const keys=Object.keys(objects),ranges={},units={},start={...cfg.start}
+  for(const k of keys){
+    const values=[].concat(objects[k])
+    start[k]=values[0]
+    units[k]=values.map(p=>p-values[0])
+    ranges[k]=[-4-Math.min(...units[k]),4-Math.max(...units[k])]
+  }
+  Object.assign(ranges,cfg.bounds||{})
+  const L={actions:idle,checks:[],...cfg,steps,keys,ranges,units,start,idx:i,chapter:Math.floor(i/6),poem:window.Inscriptions[i]}
+  L.fields=Object.keys(start)
+  L.code=q=>L.fields.map(k=>q[k]).join('|')
+  levels.push(L)
+}
+function shift(l,state,k,d){
+  if(!l.steps[k]||!d||l.canMove&&!l.canMove(state,k))return state
+  const q={...state}
+  for(const [j,v] of Object.entries({[k]:1,...l.steps[k]})){
+    const [a,b]=l.ranges[j]
+    q[j]=Math.max(a,Math.min(b,state[j]+v*d))
+  }
+  if(q[k]===state[k])return state
+  return l.afterMove?l.afterMove(state,q,k):q
+}
+const win=(l,q)=>l.solved(q)
+function valid(l,q){
+  return q&&typeof q==='object'&&l.fields.every(k=>typeof q[k]===typeof l.start[k])&&l.keys.every(k=>Number.isInteger(q[k])&&q[k]>=l.ranges[k][0]&&q[k]<=l.ranges[k][1])
+}
+function choices(l,q){
+  const a=l.actions(q).map(obj=>({...obj,next:l.apply(q,obj.id)}))
+  for(const k in l.steps)for(let d of [-1,1]){
+    const next=shift(l,q,k,d)
+    if(next!==q)a.push({k,d,id:k+d,label:'将'+(l.names?.[k]||NAMES[k])+'向'+(d===1?'右':'左')+'移一格',next})
+  }
+  return a
+}
+function solve(l,q){
+  if(win(l,q))return []
+  if(l.plan)return l.plan(q,l)
+  const queue=[{q,par:-1,step:null}],seen=new Set([l.code(q)])
+  for(let i=0;i<queue.length;i++){
+    let state=queue[i].q
+    for(const {next,...step} of choices(l,state)){
+      const key=l.code(next)
+      if(seen.has(key))continue
+      if(win(l,next)){
+        let path=[step]
+        for(let j=i;j>0;j=queue[j].par)path.push(queue[j].step)
+        return path.reverse()
+      }
+      seen.add(key);queue.push({q:next,par:i,step})
+    }
+  }
+  return null
+}
+function hit(l,q,x,y){
+  let a=l.actions(q),best=null,dist=Infinity
+  for(const o of a){
+    let d=((x-o.x)/(o.rx||o.r))**2+((y-o.y)/(o.ry||o.r))**2
+    if(o.box)d=Math.max(Math.abs(x-o.x)/o.rx,Math.abs(y-o.y)/o.ry)
+    if(o.ring){let z=Math.hypot(x-o.cx,y-o.cy);d=z>o.ring[0]&&z<=o.ring[1]?0:2}
+    if(d<=1&&d<dist){dist=d;best=o}
+  }
+  return best
+}
+window.Journey={NAMES,chapters,levels,win,valid,choices,shift,solve,hit}
+})()
+
+;
+// A strike excites a few decaying, inharmonic modes. Filtered noise supplies friction.
+(() => {
+  'use strict';
+  let ctx, bus, noise, muted = false, lastStep = -Infinity;
+
+  function prepare() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return false;
+    if (!ctx || ctx.state === 'closed') {
+      ctx = new Audio();
+      const n = Math.ceil(ctx.sampleRate * 0.7);
+      noise = ctx.createBuffer(1, n, ctx.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < n; i++) samples[i] = Math.random() * 2 - 1;
+      lastStep = -Infinity;
+      bus = null;
+    }
+    if (!bus) {
+      bus = ctx.createGain();
+      bus.gain.value = 0.46;
+      bus.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      ctx.resume().catch(() => {});
+    }
+    return true;
+  }
+
+  function play(name) {
+    if (muted) return;
+    try {
+      if (!prepare()) return;
+      const now = ctx.currentTime;
+      if (name === 'step') {
+        if (now - lastStep < 0.048) return;
+        lastStep = now;
+      }
+      function hit(src, node, delay, attack, decay, level) {
+        const t = now + delay, g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(level, t + attack);
+        g.gain.exponentialRampToValueAtTime(0.00006, t + attack + decay);
+        node.connect(g);
+        g.connect(bus);
+        src.start(t);
+        src.stop(t + attack + decay + 0.005);
+      }
+      function mode(hz, level, decay, end = hz, attack = 0.003) {
+        const o = ctx.createOscillator();
+        o.frequency.setValueAtTime(hz, now);
+        if (end !== hz) o.frequency.exponentialRampToValueAtTime(end, now + decay * 0.3);
+        hit(o, o, 0, attack, decay, level);
+      }
+      function rub(hz, end, level, delay, attack, decay) {
+        const s = ctx.createBufferSource(), b = ctx.createBiquadFilter();
+        s.buffer = noise;
+        b.type = 'bandpass';
+        b.Q.value = 0.8;
+        b.frequency.setValueAtTime(hz, now + delay);
+        b.frequency.exponentialRampToValueAtTime(end, now + delay + attack + decay * 0.4);
+        s.connect(b);
+        hit(s, b, delay, attack, decay, level);
+      }
+      switch (name) {
+        case 'step': {
+          const r = 0.97 + Math.random() * 0.06;
+          mode(315*r, 0.17, 0.114);
+          mode(812*r, 0.048, 0.062);
+          mode(498*r, 0.087, 0.19, 745*r, 0.009);
+          rub(1590, 865, 0.12, 0, 0.001, 0.055);
+          break;
+        }
+        case 'undo':
+          mode(464, 0.12, 0.175, 282);
+          rub(1180, 570, 0.13, 0, 0.014, 0.12);
+          break;
+        case 'reset':
+          rub(1630, 480, 0.2, 0, 0.004, 0.21);
+          mode(199, 0.19, 0.22, 152);
+          mode(505, 0.075, 0.105);
+          break;
+        case 'hint':
+          mode(735, 0.105, 0.56, 745, 0.007);
+          mode(1712, 0.025, 0.24);
+          rub(2300, 1190, 0.055, 0, 0.003, 0.09);
+          break;
+        case 'win':
+          // One struck stone with a gentle beat between its two strongest modes.
+          mode(449, 0.142, 2.8, 449, 0.012);
+          mode(450.6, 0.057, 2.15, 450.6, 0.018);
+          mode(1187, 0.045, 1.52, 1187, 0.007);
+          mode(2116, 0.015, 0.64);
+          mode(232, 0.09, 0.35);
+          rub(1370, 760, 0.095, 0, 0.006, 0.24);
+          break;
+        case 'open':
+          rub(480, 1940, 0.132, 0, 0.047, 0.29);
+          rub(920, 510, 0.09, 0.076, 0.033, 0.23);
+          break;
+        case 'close':
+          rub(1810, 460, 0.129, 0, 0.015, 0.205);
+          mode(249, 0.065, 0.096);
+          break;
+        case 'level':
+          rub(400, 1470, 0.12, 0, 0.092, 0.365);
+          rub(1610, 380, 0.112, 0.116, 0.061, 0.395);
+          break;
+      }
+    } catch (_) { /* A browser may disallow sound. Play remains available. */ }
+  }
+
+  function mute(value) {
+    muted = !!value;
+    if (muted && bus) {
+      const old = bus;
+      bus = null;
+      old.gain.setTargetAtTime(0, ctx.currentTime, 0.004);
+      setTimeout(() => old.disconnect(), 50);
+    }
+  }
+  window.SFX = { play, mute };
+})();
+
+;
+// 游标停在诗的某一行时，画里相应的水面、帆影或枝叶略有回应。
+(() => {
+const {abs:A,round:R,sin}=Math
+const X=k=>320+45*k
+const watch=[
+ ['s','b'],['g','v'],['flights','water'],['water','arches'],['towers','water'],['c','pavilion'],
+ ['c','boats'],['under','boats'],['boats','c'],['m','water'],['bank','middle'],['pool','buds'],
+ ['b','leaves'],['m','fish'],['fish','sky'],['fish','pond'],['flowers','fish'],['sky','wind'],
+ ['g','t'],['bank','water'],['pool','lights'],['boats','under'],['p','g'],['sprigs','v']
+]
+const clues=['孤帆停在日边，也就停在了水上的日光里。','雁能“引”，山能“衔”。抬头看雁，低头看两峰之间。','雁飞天外，也飞水中。天上有几只，水下便有几只。','单看桥是一弯弧，算上桥影，才是一轮满月。','池水如长卷，两端之间，楼台一同翻过去。','哪一座楼阁正等着落日？风从云上来，波从水面起。',
+'天上看不见月，江中只余一点灯火和它的影子。','上一句的一点光，随水波散成满河的星。','若能留住满河灯火，又能拨云见月呢？','水中缺了天上的那一轮。先照见月，再照见岸。','东与西各有一船，月照江心的拱桥。','掬的是水，带走的是月，花是收下它的地方。',
+'花有开合。留心船过一处与两次经过的分别。','“跃”要有东西可越。两尾鱼，一尾留在花下。','鱼动荷，荷惊鸟。天上的鸟群记着水上的动静。','一双颜色，一塘荷。跃过花下的是红鱼还是白鱼？','看看水里的颜色。鱼跃越远，翻过的影子越多。','掩月的云也能拨乱花影。风停之后，鱼还能动。',
+'西楼在左。雁飞回时，月也得照在楼头。','天上有一轮圆月，水中有桥拱合成的一轮圆月。','月光装上船，也会随船到下一盏灯前。','一灯映一影。要化开冰，先让两点火靠在一起。','岸上灯火是船与雁的归处。月色一路跟随。','风先过两岸，月才照孤舟。回想最初的水路与山口。']
+function echo(g,L,q,t,row){
+  const i=L.idx, key=watch[i][row]
+  const points=[]
+  const mark=(x,y,r=14)=>points.push([x,y,r])
+  const act=(prefix,cond=()=>true)=>L.actions(q).filter(o=>o.id.startsWith(prefix)&&cond(o)).forEach(o=>mark(o.x,o.y))
+  switch(key){
+    case 's':mark(X(q.s),199);break
+    case 'g':mark(X(q.g),38,22);break
+    case 't':mark(X(q.t),138);break
+    case 'p':mark(X(q.p),156);break
+    case 'v':mark(X(q.v),126,20);break
+    case 'b':mark(X(q.b),213);break
+    case 'c':mark(X(q.c),83,28);break
+    case 'm':mark(X(q.m),74,23);break
+    case 'pavilion':mark(X(-1),160);break
+    case 'pool':mark(X(q.dew?q.b:q.m),q.dew?204:241);break
+    case 'flights':for(let j=0;j<3;j++)mark(X(-3+3*j),[39,61,40][j]);break
+    case 'water':act('wash');break
+    case 'arches':mark(X(-2),176);mark(X(2),176);break
+    case 'towers':if(q.s===q.c){mark(X(3),132);mark(X(-1),154)}else{mark(X(4),132);mark(X(-2),154)}break
+    case 'boats':act('wick',o=>+o.id[4]<3);break
+    case 'under':act('wick',o=>+o.id[4]>=3);break
+    case 'middle':mark(320,190);break
+    case 'bank':act('real',o=>(i===10?'bj':'a').includes(q.bank[o.id[4]]));break
+    case 'buds':mark(X(q.v!=null?-3:-2),238);mark(X(q.v!=null?3:2),238);break
+    case 'leaves':for(const k of [-3,-2,0,2,3])mark(X(k),238);break
+    case 'fish':act('fish');break
+    case 'pond':for(const u of [218,315,368])mark(u,190);break
+    case 'flowers':for(const u of [218,269,315,368,420])mark(u,219);break
+    case 'wind':mark(X(q.c),78,24);act('fish');break
+    case 'sky':if(i===17)mark(224,42,16);else {mark(220,56);mark(311,33);mark(419,50)}break
+    case 'lights':case 'sprigs':mark(X(-3),239);mark(X(3),239);break
+  }
+  g.save()
+  for(const [x,y,r] of points){
+    const shine=g.createRadialGradient(x,y,0,x,y,r*1.8)
+    shine.addColorStop(0,'#ffcf64b8');shine.addColorStop(1,'#ffdf9800')
+    g.globalAlpha=.62+.18*sin(t*4);g.fillStyle=shine
+    g.fillRect(x-r*2,y-r*2,r*4,r*4)
+    if(y<172)continue
+    for(let j=0;j<4;j++){
+      let f=(t*.68+j*.25)%1
+      g.globalAlpha=.8*Math.sin(f*Math.PI)
+      g.fillStyle=j%2?'#ffdf8f':'#fffbe7'
+      for(let d of [-1,1])g.fillRect(R(x+d*(5+f*16)-4),R(y+f*6+6),R(3+f*7),1)
+    }
+  }
+  g.restore()
+}
+window.Reading={echo,clues}
+})()
+
+;
+(() => {
+'use strict'
+const $=s=>document.querySelector(s), el=n=>document.createElement(n)
+const {NAMES,chapters,levels,shift,win,solve}=Journey
+const scene=$('#scene'), context=scene.getContext('2d',{alpha:false}), rack=$('#rack')
+const dialog=$('#panel'), content=$('#content'), pic=$('#picture')
+let hover='',reading=-1,entry=null,verse=null
+const cn='〇一二三四五六七八九十',number=n=>n<=10?cn[n]:(n>=20?'二十':'十')+(n%10?cn[n%10]:'')
+const two=n=>String(n).padStart(2,'0')
+const icons={
+  grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  help:'<circle cx="12" cy="12" r="9.2"/><path d="M9 9a3 3 0 1 1 4.2 2.6Q12 12 12 14"/><path stroke-width="2.5" d="M12 17h.01"/>',
+  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8.4c2.1 2 2.1 5.2 0 7.2M19 5.5a9 9 0 0 1 0 13"/>',
+  off:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
+  expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
+  small:'<path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/>',
+  undo:'<path d="M9 5 3 11l6 6m-5-6h9q7 0 8 8"/>',
+  reset:'<path d="M4 4v6h6M4.5 9a8 8 0 1 1-.25 5"/>',
+  lamp:'<g stroke-width="1.45"><path d="M12 1v3M8 4h8m-7 0C5 5 4 8 4 11s1 6 5 7h6c4-1 5-4 5-7s-1-6-5-7M8 18h8m-4 1v4m-2-2v1m4-1v1M4 8h16M4 14h16M10 4Q6 11 10 18M14 4Q18 11 14 18"/></g>',
+  save:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  next:'<path d="M3 12h17m-6-6 6 6-6 6"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  prev:'<path stroke-width="2.1" d="m15.5 4-8 8 8 8"/>',
+  forward:'<path stroke-width="2.1" d="m8.5 4 8 8-8 8"/>'
+}
+const icon=k=>'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+icons[k]+'</svg>'
+document.querySelectorAll('[data-icon]').forEach(btn=>btn.insertAdjacentHTML('afterbegin',icon(btn.dataset.icon)))
+function grain(){
+  let c=el('canvas');c.width=c.height=228
+  const g=c.getContext('2d'),img=g.createImageData(228,228)
+  for(let j=0;j<img.data.length;j+=4){
+    const bright=Math.random()<.48
+    img.data[j]=bright?255:67;img.data[j+1]=bright?255:61;img.data[j+2]=bright?235:39;img.data[j+3]=Math.random()*(bright?88:39)
+  }
+  g.putImageData(img,0,0)
+  for(let i=0;i<120;i++){
+    g.strokeStyle='#6f623c15';g.lineWidth=.55;g.beginPath()
+    let x=Math.random()*228,y=Math.random()*228
+    g.moveTo(x,y);g.lineTo(x+Math.random()*11-6,y+Math.random()*9-5);g.stroke()
+  }
+  $('.paper').style.backgroundImage='url('+c.toDataURL()+')'
+}
+grain()
+const storageKey='jiejing.ink.v3'
+let prefs={done:[],last:0,silent:false},canSave=true
+try{const v=JSON.parse(localStorage.getItem(storageKey));if(v&&Array.isArray(v.done))prefs=v}catch{canSave=false}
+if(!prefs.album)prefs.album={}
+const done=new Set(prefs.done.filter(n=>levels[n]))
+let L,Q,U=[],won=false,active='',drag=null,frame=0,from=null,since=0,need=true,toastHandle,stampHandle
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+function save(){
+  if(!canSave)return
+  prefs.done=Array.from(done);prefs.last=L.idx;prefs.q=Q;prefs.entry=entry;prefs.undo=U.slice(-128)
+  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{canSave=false}
+}
+function alertText(text,ms=2400){
+  const t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(toastHandle)
+  toastHandle=setTimeout(()=>t.hidden=true,ms)
+}
+function updateSound(){
+  const s=$('#sound'),msg=prefs.silent?'开启音效':'关闭音效'
+  s.innerHTML=icon(prefs.silent?'off':'sound')
+  s.setAttribute('aria-label',msg);s.title=msg
+  SFX.mute(prefs.silent)
+}
+updateSound()
+$('#sound').onclick=()=>{prefs.silent=!prefs.silent;updateSound();save();SFX.play('step')}
+function fullText(){
+  const b=$('#expand'),f=!!document.fullscreenElement||document.body.classList.contains('full')
+  b.innerHTML=icon(f?'small':'expand')
+  b.setAttribute('aria-label',b.title=f?'退出全屏':'全屏')
+}
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('full',!!document.fullscreenElement);fullText()})
+$('#expand').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen()
+    else if(document.body.classList.contains('full'))document.body.classList.remove('full')
+    else await document.documentElement.requestFullscreen()
+  }catch{document.body.classList.toggle('full')}
+  fullText()
+}
+function recap(){
+  const p=$('#progress')
+  let html=levels.map((l,i)=>'<i class="'+(i===L.idx?'now':done.has(i)?'done':'')+'"></i>').join('')
+  p.innerHTML=html+'<span><strong>'+two(L.idx+1)+'</strong> <s>/</s> 24</span>'
+  p.title='第'+number(L.idx+1)+'景 · 已完成 '+done.size+' 景'
+}
+function createControls(){
+  rack.replaceChildren()
+  const available=Object.keys(L.steps).filter(k=>!L.canMove||L.canMove(Q,k))
+  rack.dataset.count=available.length
+  rack.dataset.keys=available.join('')
+  document.querySelector('.play').classList.toggle('still',!available.length)
+  for(const k of available){
+    const unit=el('div')
+    unit.className='unit';unit.dataset.key=k
+    unit.innerHTML='<div class="control"><button data-dir="-1" aria-label="'+NAMES[k]+'向左">'+icon('prev')+'</button><span class="label"><canvas aria-hidden="true" width="48" height="40"></canvas>'+NAMES[k]+'</span><button data-dir="1" aria-label="'+NAMES[k]+'向右">'+icon('forward')+'</button></div>'
+    Paint.icon(unit.querySelector('canvas'),k)
+    unit.onpointerenter=e=>{if(e.pointerType!=='touch'&&!drag)highlight(k)}
+    unit.onpointerleave=()=>{if(!drag)highlight('')}
+    unit.querySelectorAll('button').forEach(b=>{
+      b.onclick=()=>move(k,Number(b.dataset.dir))
+      b.onfocus=()=>{if(b.matches(':focus-visible'))highlight(k)}
+      b.onblur=()=>{if(!unit.matches(':hover'))highlight('')}
+    })
+    rack.append(unit)
+  }
+}
+function update(){
+  if(Object.keys(L.steps).filter(k=>!L.canMove||L.canMove(Q,k)).join('')!==rack.dataset.keys)createControls()
+  $('#undo').disabled=!U.length
+  for(const u of rack.children){
+    const k=u.dataset.key, [a,b]=L.ranges[k]
+    u.querySelector('[data-dir="-1"]').disabled=Q[k]===a
+    u.querySelector('[data-dir="1"]').disabled=Q[k]===b
+  }
+}
+function highlight(k){
+  active=won?'':k
+  $('#inscription').classList.toggle('respond',!won&&!!(active||hover))
+  for(const unit of rack.children)unit.classList.toggle('on',unit.dataset.key===active)
+  scene.classList.toggle('grab',!!active);scene.classList.remove('nudge');need=true
+}
+function display(t){
+  if(!from)return Q
+  const elapsed=Math.min(1,Math.max(0,(t-since)/175))
+  if(quiet.matches||elapsed>=1){from=null;return Q}
+  const q={...Q}
+  for(const k of L.keys)q[k]=Q[k]+(from[k]-Q[k])*Math.pow(1-elapsed,3)
+  return q
+}
+function animate(t){
+  if(!document.hidden&&(need||from||(!quiet.matches&&t-frame>65&&!dialog.open))){
+    Paint.draw(context,display(t),quiet.matches?0:t/1000,won,active,hover)
+    if(reading>=0&&!won)Reading.echo(context,{...L,idx:verse.idx},Q,t/1000,reading)
+    need=false;frame=t
+  }
+  requestAnimationFrame(animate)
+}
+function translate(next){
+  const t=performance.now();from=display(t);since=t
+  Q=next;need=true;update()
+}
+function move(k,d){
+  if(won||drag)return
+  hover=''
+  const n=shift(L,Q,k,d)
+  if(n===Q)return
+  U.push(Q);translate(n);commit()
+}
+function commit(){
+  inscribe()
+  const w=win(L,Q)
+  if(w)celebrate(true)
+  else SFX.play('step')
+  save()
+}
+function celebrate(isNew){
+  won=true;highlight('');need=true
+  done.add(L.idx);prefs.album[L.idx]={...Q};recap()
+  $('#toolbar').hidden=true;$('.victory').hidden=false
+  $('#next').innerHTML=(L.idx===23?'合卷':L.idx%6===5?'下一卷':'下一景')+icon('next')
+  $('#line').innerHTML='<span class="endnote">'+L.handoff+'</span>'
+  $('#inscription').classList.remove('respond')
+  reading=-1
+  if(isNew){SFX.play('win');stampHandle=setTimeout(()=>pic.classList.add('solved'),200)}
+  else pic.classList.add('solved')
+}
+// 旧句只在相应的一步浮现。通关与收藏时，以本景主诗落款。
+function inscribe(){
+  let page=L.idx
+  if(!win(L,Q)){
+    if(L.idx===5&&Q.s===-1&&Q.c===-1)page=4
+    if(L.idx===17&&Math.abs(Q.c-Q.m)>=3)page=16
+    if(L.idx===23){
+      if(Q.buds!==3)page=11
+      else if(Q.g!==Q.v||Q.m!==Q.v)page=1
+    }
+  }
+  if(verse===levels[page])return
+  const changed=!!verse
+  verse=levels[page];reading=-1
+  $('#inscription').innerHTML=poemHTML(verse)
+  const script=$('#inscription')
+  script.classList.remove('respond')
+  script.querySelectorAll('.inkcol').forEach((col,row)=>{
+    col.onpointerenter=()=>{if(!won){reading=row;need=true}}
+    col.onpointerleave=()=>{reading=-1;need=true}
+  })
+  script.onclick=()=>{reading=-1;need=true;source(verse,true)}
+  script.setAttribute('aria-label',verse.poem.a+'，'+verse.poem.b+'。品读题诗及出处')
+  $('#inscription').classList.toggle('long',Math.max(verse.poem.a.length,verse.poem.b.length)>5)
+  if(changed&&!quiet.matches)script.animate([{opacity:.14},{opacity:1}],{duration:680,easing:'ease-out'})
+}
+function load(i,restore=false,prior=null,replay=false){
+  clearTimeout(stampHandle);$('#toast').hidden=true
+  if(drag){drag=null;scene.classList.remove('drag')}
+  pic.classList.remove('solved','enter')
+  L=levels[i]||levels[0]
+  const valid=q=>Journey.valid(L,q)
+  entry=replay&&valid(prior)?prior:restore&&valid(prefs.entry)?prefs.entry:prior&&L.enter?L.enter({...L.start},prior):L.start
+  Q=restore&&valid(prefs.q)?prefs.q:entry
+  reading=-1
+  U=restore&&Array.isArray(prefs.undo)?prefs.undo.filter(valid):[]
+  active='';from=null;won=false
+  hover=''
+  $('#line').innerHTML='<small>第'+number(L.idx+1)+'景</small><span id="title">'+L.name+'</span>'
+  verse=null;inscribe()
+  $('#chapter').innerHTML='<b>卷'+number(L.chapter+1)+'</b><em></em>'+chapters[L.chapter][0]
+  pic.classList.toggle('dark',L.chapter===1)
+  $('#toolbar').hidden=false;$('.victory').hidden=true
+  Paint.prepare(L);createControls();update();recap();highlight('')
+  Paint.draw(context,Q,performance.now()/1000)
+  if(win(L,Q))celebrate(false)
+  if(!restore){void pic.offsetWidth;pic.classList.add('enter');save()}
+}
+$('#reset').onclick=()=>{if(drag)return;U=[];translate(entry);inscribe();save();SFX.play('reset')}
+$('#undo').onclick=()=>{if(U.length&&!drag){translate(U.pop());inscribe();save();SFX.play('undo')}}
+$('#again').onclick=()=>{load(L.idx,false,entry,true);SFX.play('reset')}
+$('#next').onclick=()=>{
+  if(L.idx===23){if(done.size===24){SFX.play('open');album()}else book(true)}
+  else {SFX.play('level');load(L.idx+1,false,Q)}
+}
+// Dragging snaps to a register. Followers are always evaluated from the grab
+// point, so a detour and return during the same gesture does not cost a turn.
+function point(e){
+  const r=scene.getBoundingClientRect()
+  return [(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*268]
+}
+function focusAt(x,y){
+  if(won)return
+  const obj=Journey.hit(L,Q,x,y)
+  hover=obj?.id||''
+  const k=Paint.pick(Q,x,y)
+  highlight(k)
+  scene.classList.toggle('nudge',!!obj)
+}
+function touch(o){
+  if(!o||won)return
+  const q=L.apply(Q,o.id)
+  if(q===Q||L.code(q)===L.code(Q)){
+    SFX.play('undo');return
+  }
+  U.push(Q)
+  translate(q)
+  commit()
+}
+scene.onpointerdown=e=>{
+  if(won||drag||e.button!==0)return
+  const [x,y]=point(e),k=Paint.pick(Q,x,y),obj=Journey.hit(L,Q,x,y)
+  if(!k&&!obj)return
+  e.preventDefault();drag={x,y,k,q:Q,obj,id:e.pointerId}
+  highlight(k);scene.setPointerCapture(e.pointerId)
+  if(k)scene.classList.add('drag')
+}
+scene.onpointermove=e=>{
+  if(won)return
+  const [x,y]=point(e)
+  if(!drag){
+    if(e.pointerType!=='touch')focusAt(x,y)
+    return
+  }
+  if(drag.id!==e.pointerId||!drag.k)return
+  const {q,k}=drag
+  const dist=Math.round((x-drag.x)/Paint.space)
+  let n=q
+  for(let j=0;j<Math.abs(dist);j++){
+    const next=shift(L,n,k,Math.sign(dist))
+    if(n===next)break
+    n=next
+  }
+  if(n[k]===Q[k])return
+  hover='';translate(n)
+}
+function release(e,cancel=false){
+  if(!drag||e.pointerId!==drag.id)return
+  const {q,k,obj,x,y}=drag;drag=null
+  scene.classList.remove('drag')
+  if(scene.hasPointerCapture(e.pointerId))scene.releasePointerCapture(e.pointerId)
+  highlight('');hover=''
+  const [u,v]=point(e)
+  if(cancel)translate(q)
+  else if(k&&Q[k]!==q[k]){U.push(q);commit()}
+  else if(obj&&Math.hypot(u-x,v-y)<20)touch(obj)
+  else if(obj&&L.mirror&&obj.id.startsWith('wash')&&'pick' in Q&&L.pair){
+    const target=Journey.hit(L,Q,u,v)
+    if(target&&target.id!==obj.id){
+      U.push(Q);translate(L.apply(L.apply({...Q,pick:-1},obj.id),target.id));commit()
+    }
+  }
+  if(!cancel&&e.pointerType!=='touch')focusAt(u,v)
+}
+scene.onpointerup=e=>release(e)
+scene.onpointercancel=scene.onlostpointercapture=e=>release(e,true)
+scene.onpointerleave=()=>{if(!drag){hover='';highlight('')}}
+function openPanel(title,html){
+  $('#panelTitle').textContent=title;content.innerHTML=html
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+}
+function dismiss(){SFX.play('close');dialog.close()}
+$('#close').onclick=dismiss
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}})
+dialog.oncancel=()=>SFX.play('close')
+function book(end=false){
+  SFX.play('open')
+  let html='<div id="levels">'
+  for(let j=0;j<4;j++){
+    html+='<div class="vol"><h3><span>卷'+number(j+1)+'</span>'+chapters[j][0]+'</h3>'
+    for(let i=j*6;i<(j+1)*6;i++){
+      html+='<button data-index="'+i+'" class="'+(L.idx===i?'current':'')+'"><small>'+two(i+1)+'</small>'+levels[i].name+(done.has(i)?'<em aria-label="已完成">✓</em>':'')+'</button>'
+    }
+    html+='</div>'
+  }
+  html+='</div><p id="summary">'+(done.size===24?'廿四景俱全':'已成 '+done.size+' / 24 景')+(done.size?'<button id="openAlbum">翻阅画册 '+icon('next')+'</button>':' · 可自由选关')+'</p>'
+  openPanel(end&&done.size===24?'山水长卷已成':'山水廿四景',html)
+  if(!canSave)$('#summary').append('　当前浏览器仅保留本次进度')
+  if($('#openAlbum'))$('#openAlbum').onclick=()=>{SFX.play('open');album()}
+  content.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{
+    const i=Number(b.dataset.index)
+    dialog.close()
+    if(L.idx===i&&!won)return
+    SFX.play('level');load(i)
+  })
+}
+$('#shelf').onclick=$('#progress').onclick=()=>book()
+function poemHTML(l){
+  const {a,b,author,eye}=l.poem
+  const accents=s=>[...s].map(v=>eye.includes(v)?'<span class="keychar">'+v+'</span>':v).join('')
+  return '<span class="inkcol">'+accents(a)+'</span><span class="inkcol">'+accents(b)+'</span><span class="author">'+author+'</span>'
+}
+function source(l,current=false){
+  const p=l.poem
+  openPanel('品题','<div class="verseCard"><p>'+p.a+'，<br>'+p.b+'。</p><div>'+p.author+'《'+p.title+'》</div>'+(current&&!won?'<p class="reading">'+Reading.clues[l.idx]+'</p>':'')+'<a target="_blank" rel="noopener noreferrer" href="'+p.url+'">查看原诗出处 ↗</a></div>')
+}
+$('#guide').onclick=()=>{
+  SFX.play('open')
+  openPanel('借景之法','<div class="desc how"><div><b>观</b><p>鼠标停在一句诗上，看看画里谁在回应。解到一半，旧句也可能再现。点题诗可读诗意与出处。</p></div><div><b>试</b><p>点或拖动画中的景物，水下的倒影也能回应。留意上一景结束时留下了什么。</p></div><div><b>悟</b><p>每一景都可以撤回、重试。若一时没有头绪，点「提示」，再由你决定看多少。</p></div><button class="strong" id="ok">回到画中</button></div>')
+  $('#ok').onclick=dismiss
+}
+$('#hint').onclick=()=>{
+  SFX.play('hint')
+  openPanel('画中有意','<div class="desc"><h3>'+L.name+'</h3><p>'+(verse!==L?Reading.clues[verse.idx]:L.whisper)+'</p><div id="hintmore"><button id="more">再想一层 '+icon('next')+'</button></div></div>')
+  $('#more').onclick=()=>{
+    $('#hintmore').innerHTML='<p class="idea">'+L.idea+'</p><ul>'+L.checks.map(([s,ok])=>'<li class="check '+(ok(Q)?'yes':'')+'"><i></i>'+s+(ok(Q)?' ✓':'')+'</li>').join('')+'</ul><button id="walk">看下一步 '+icon('next')+'</button>'
+    $('#walk').onclick=()=>{
+      const path=solve(L,Q)
+      let msg='先撤回上一步'
+      if(path?.length){
+        const {k,d,label}=path[0];msg=label
+        if(k){
+          let n=1
+          while(path[n]?.k===k&&path[n].d===d)n++
+          msg=label.slice(0,-2)+number(n)+'格'
+        }
+      }
+      $('#walk').outerHTML='<button class="strong" id="go">'+msg+' · 回画中</button>'
+      $('#go').onclick=()=>{dismiss();alertText(msg,3600)}
+    }
+  }
+}
+function portrait(l,q){
+  const base=el('canvas')
+  base.width=640;base.height=268
+  if(l!==L)Paint.prepare(l)
+  Paint.draw(base.getContext('2d'),q,0,true)
+  if(l!==L)Paint.prepare(L)
+  return base
+}
+function keep(l,base){
+  const out=el('canvas'),g=out.getContext('2d')
+  out.width=2560;out.height=1072
+  g.imageSmoothingEnabled=false;g.drawImage(base,0,0,out.width,out.height)
+  const font=getComputedStyle(document.documentElement).getPropertyValue('--type')
+  g.fillStyle=l.chapter===1?'#faefd8':'#203f38';g.textAlign='center';g.textBaseline='middle'
+  const longer=Math.max(l.poem.a.length,l.poem.b.length)>5
+  g.font='bold '+(longer?39:46)+'px '+font
+  const {a,b,author}=l.poem
+  ;[a,b].forEach((line,col)=>Array.from(line).forEach((t,i)=>g.fillText(t,longer?215-57*col:239-65*col,78+i*(longer?43:52)+col*18)))
+  g.fillStyle='#ad472f'
+  const lines=Array.from(author)
+  g.fillRect(98,85,39,lines.length*29+20);g.fillStyle='#fff5df';g.font='bold 25px '+font
+  lines.forEach((t,i)=>g.fillText(t,117,112+i*29))
+  out.toBlob(blob=>{
+    if(!blob)return
+    const a=el('a');a.href=URL.createObjectURL(blob);a.download='借景-'+two(l.idx+1)+'-'+l.name+'.png'
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  })
+}
+function album(){
+  const entries=levels.filter(l=>done.has(l.idx)&&prefs.album[l.idx])
+  if(!entries.length){book();return}
+  let pos=Math.max(0,entries.indexOf(L))
+  function showPage(){
+    const l=entries[pos]
+    const base=portrait(l,prefs.album[l.idx])
+    openPanel(entries.length===24?'廿四景长卷':'藏景册','<div id="album"><div class="art-page '+(l.chapter===1?'dark':'')+'"><button class="inscription" id="cardSource" aria-label="查看诗句出处">'+poemHTML(l)+'</button></div><div class="browse"><button aria-label="上一幅" id="earlier">'+icon('prev')+'</button><p>'+l.name+'</p><button aria-label="下一幅" id="later">'+icon('forward')+'</button></div><div class="albbar"><button id="backToBook">'+icon('grid')+'选关</button><small>'+two(pos+1)+' / '+two(entries.length)+'</small><button id="download">'+icon('save')+'收藏画卷</button></div></div>')
+    $('.art-page').prepend(base)
+    $('#cardSource').classList.toggle('long',Math.max(l.poem.a.length,l.poem.b.length)>5)
+    $('#cardSource').onclick=()=>source(l)
+    $('#earlier').disabled=$('#later').disabled=entries.length===1
+    $('#earlier').onclick=()=>{pos=(pos+entries.length-1)%entries.length;SFX.play('open');showPage()}
+    $('#later').onclick=()=>{pos=(pos+1)%entries.length;SFX.play('open');showPage()}
+    $('#download').onclick=()=>keep(l,base)
+    $('#backToBook').onclick=()=>book()
+  }
+  showPage()
+}
+$('#keep').onclick=()=>keep(L,portrait(L,Q))
+load(prefs.last,true)
+requestAnimationFrame(animate)
+})()
+</script>
+</body></html>

@@ -1,8 +1,8 @@
 name: Publish game release
 on:
   push:
-    tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
+    branches: [main]
+    paths: [releases/latest]
 
 permissions:
   contents: read
@@ -11,13 +11,26 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+      commit: ${{ steps.tag.outputs.commit }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Select the tagged game
+        id: tag
+        run: |
+          version=$(cat releases/latest)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git checkout --detach "refs/tags/$version"
+          git merge-base --is-ancestor HEAD "$GITHUB_SHA"
+          test -s "releases/$version.md"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Verify release notes, bundle and puzzles
         run: |
-          test -s "releases/$GITHUB_REF_NAME.md"
           node scripts/build.cjs --check
           node scripts/test.cjs
 
@@ -27,20 +40,23 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.verify.outputs.commit }}
           persist-credentials: false
       - name: Package offline game
         run: |
           cp index.html jiejing.html
-          zip -X "jiejing-$GITHUB_REF_NAME.zip" jiejing.html
-          unzip -p "jiejing-$GITHUB_REF_NAME.zip" jiejing.html | cmp - index.html
+          zip -X "jiejing-$VERSION.zip" jiejing.html
+          unzip -p "jiejing-$VERSION.zip" jiejing.html | cmp - index.html
       - name: Publish verified files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "借景 · 山水廿四景 $GITHUB_REF_NAME" \
-            --notes-file "releases/$GITHUB_REF_NAME.md" \
-            jiejing.html "jiejing-$GITHUB_REF_NAME.zip"
+          gh release create "$VERSION" --verify-tag \
+            --title "借景 · 山水廿四景 $VERSION" \
+            --notes-file "releases/$VERSION.md" \
+            jiejing.html "jiejing-$VERSION.zip"

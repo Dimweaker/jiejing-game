@@ -94,4 +94,6 @@ node scripts/test.cjs
 | [app.js](src/app.js) · [sfx.js](src/sfx.js) | 操作、存档、画册与合成音效 |
 | [shell.html](src/shell.html) · [layout.css](src/layout.css) · [mark.svg](src/mark.svg) | 页面、样式与题字 |
 
+发布新版本时，先将同名版本说明（如 [v1.0.0.md](releases/v1.0.0.md)）随游戏提交并推送对应标签，再在 `main` 更新 [releases/latest](releases/latest)。GitHub Actions 会检出该标签，通过测试后发布 HTML 和 ZIP。在线版使用 `gh-pages` 分支根目录的 `index.html`。
+
 </details>

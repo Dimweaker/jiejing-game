@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>借景</strong>　·　一款以古诗为线索的像素山水解谜游戏
+  两岸青山相对出，孤帆一片日边来。<br>
+  <sub>李白《望天门山》</sub>
 </p>
 
 <p align="center">
@@ -12,17 +13,8 @@
 </p>
 
 <p align="center">
-  <sub>四卷二十四景　 ·　 鼠标操作　 ·　 无时限　 ·　 <a href="https://github.com/Dimweaker/jiejing-game/releases/latest">版本说明</a></sub>
+  <sub>借景　 ·　 像素山水解谜　 ·　 四卷二十四景　 ·　 鼠标操作　 ·　 无时限　 ·　 <a href="https://github.com/Dimweaker/jiejing-game/releases/latest">版本说明</a></sub>
 </p>
-
-## 画里有一句诗
-
-> 两岸青山相对出，孤帆一片日边来。<br>
-> —— 李白《望天门山》
-
-画里已有青山、落日和一叶红帆。只差你把船停在「日边」。
-
-把鼠标停在题诗上，看看哪一处景物会回应。你可以点一盏渔灯，拖一叶轻舟，也可以试试水里的倒影。读过的诗，过几景也许还用得上。
 
 ## 四卷山水
 
@@ -31,34 +23,34 @@
     <td width="50%" align="center">
       <img src="previews/spring.png" width="100%" alt="两座石桥横跨春水，红帆停在桥间"><br>
       <strong>卷一　照影</strong>　<sub>01 — 06</sub><br>
-      <sub>天上飞过几行雁，水里又有几行？</sub>
+      <sub>两水夹明镜，双桥落彩虹。</sub>
     </td>
     <td width="50%" align="center">
       <img src="previews/night.png" width="100%" alt="竹影下的三艘渔舟，船灯与月光倒映在江面"><br>
       <strong>卷二　分光</strong>　<sub>07 — 12</sub><br>
-      <sub>一盏渔灯，能照出满河星光吗？</sub>
+      <sub>一灯何似千灯，千灯争如一月。</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <img src="previews/autumn.png" width="100%" alt="秋山红叶下，鲤鱼游过红白莲花"><br>
       <strong>卷三　荷动</strong>　<sub>13 — 18</sub><br>
-      <sub>鱼跃过荷叶，谁拨乱了花影？</sub>
+      <sub>水中细数千红紫，点对山花一一同。</sub>
     </td>
     <td align="center">
       <img src="previews/snow.png" width="100%" alt="雪山、红梅与月下归舟"><br>
       <strong>卷四　归舟</strong>　<sub>19 — 24</sub><br>
-      <sub>雁已回到山口，月光还在等谁？</sub>
+      <sub>风鸣两岸叶，月照一孤舟。</sub>
     </td>
   </tr>
 </table>
 
-建议顺着画卷往下走。第七景和第八景共用查慎行的一首《舟夜书所见》。你在前两句里留下的那一点渔火，会陪你走进后两句。
+查慎行的《舟夜书所见》分作「孤光」和「满河星」两景。翻到后半首，灯还在原来那条船上。
 
 ## 初次入画
 
 - **游玩**　用桌面浏览器[直接开始](https://dimweaker.github.io/jiejing-game/)，或下载 [jiejing.html](https://github.com/Dimweaker/jiejing-game/releases/latest/download/jiejing.html)，双击即可离线游玩。只有打开原诗出处时需要联网。
-- **品题**　点击诗句查看诗意和出处。遇到难处，先看一层「提示」，再决定要不要看下一步。
+- **品题**　鼠标悬停在诗句上，画中相应的景物会亮起。点击可读诗意和出处。「提示」可逐层展开。
 - **试错**　随时撤回或重置。也可以从「选关」跳到喜欢的景，从该景的默认开局开始。
 - **藏景**　通关后点击「收藏画卷」，便能把这幅画连同题诗存为 2560 × 1072 的 PNG。在「选关」里还可以翻阅画册。
 
